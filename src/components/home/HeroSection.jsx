@@ -4,7 +4,14 @@ const HeroSection = () => {
   return (
     <section className="container-custom mt-8">
       <Card className="relative overflow-hidden min-h-[500px] md:min-h-[600px]">
+        {/* Background Image */}
+        <img
+          src="https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/hero+image_dana_website.jpg"
+          alt="Dana beim Tätowieren"
+          className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+        />
         {/* Background Image Placeholder */}
+        {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-l from-dana-dark via-dana-gray to-dana-card opacity-90"></div>
         
         {/* Content */}

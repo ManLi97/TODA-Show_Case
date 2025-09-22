@@ -18,7 +18,7 @@ const Header = () => {
             <img
               src="https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/HELL-dana_logo.png"
               alt="Dana Ink Logo"
-              className="h-10 w-auto"
+              className="h-14 md:h-20 lg:h-24 w-auto"
             />
           </Link>
           
