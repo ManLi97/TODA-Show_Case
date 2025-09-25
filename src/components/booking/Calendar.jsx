@@ -44,23 +44,23 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
   }
   
   return (
-    <div className="bg-dana-card rounded-2xl p-6">
+    <div className="bg-bg-secondary rounded-2xl p-6">
       {/* Calendar Header */}
       <div className="flex items-center justify-between mb-6">
         <button 
           onClick={prevMonth}
-          className="p-2 rounded-lg bg-dana-dark hover:bg-dana-gold hover:text-dana-dark transition-colors"
+          className="p-2 rounded-lg bg-bg-primary hover:bg-accent-purple hover:text-text-heading transition-colors"
         >
           <ChevronLeft size={20} />
         </button>
         
-        <h3 className="text-xl font-semibold text-dana-gold">
+        <h3 className="text-xl font-semibold text-accent-purple">
           {format(currentMonth, 'MMMM yyyy', { locale: de })}
         </h3>
         
         <button 
           onClick={nextMonth}
-          className="p-2 rounded-lg bg-dana-dark hover:bg-dana-gold hover:text-dana-dark transition-colors"
+          className="p-2 rounded-lg bg-bg-primary hover:bg-accent-purple hover:text-text-heading transition-colors"
         >
           <ChevronRight size={20} />
         </button>
@@ -99,9 +99,9 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
                 transition-all duration-200
                 ${isBooked ? 'bg-red-900/30 text-red-400 cursor-not-allowed' : ''}
                 ${isPast ? 'bg-gray-800 text-gray-600 cursor-not-allowed' : ''}
-                ${!isBooked && !isPast ? 'bg-dana-dark hover:bg-dana-gold hover:text-dana-dark' : ''}
-                ${isSelected ? 'bg-dana-gold text-dana-dark ring-2 ring-dana-gold' : ''}
-                ${isTodayDate ? 'ring-1 ring-dana-gold/50' : ''}
+                ${!isBooked && !isPast ? 'bg-bg-primary hover:bg-accent-purple hover:text-text-heading' : ''}
+                ${isSelected ? 'bg-accent-purple text-text-heading ring-2 ring-accent-purple' : ''}
+                ${isTodayDate ? 'ring-1 ring-accent-purple/50' : ''}
               `}
             >
               {format(day, 'd')}
@@ -113,7 +113,7 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
       {/* Legend */}
       <div className="flex flex-wrap gap-4 mt-6 text-sm">
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-dana-dark rounded"></div>
+          <div className="w-4 h-4 bg-bg-primary rounded"></div>
           <span className="text-gray-400">Verfügbar</span>
         </div>
         <div className="flex items-center gap-2">
@@ -121,7 +121,7 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
           <span className="text-gray-400">Gebucht</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-dana-gold rounded"></div>
+          <div className="w-4 h-4 bg-accent-purple rounded"></div>
           <span className="text-gray-400">Ausgewählt</span>
         </div>
       </div>

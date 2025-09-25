@@ -10,13 +10,13 @@ const Header = () => {
   const isActive = (path) => location.pathname === path
   
   return (
-    <header className="sticky top-0 z-50 bg-dana-dark/95 backdrop-blur-md border-b border-gray-800">
+    <header className="sticky top-0 z-50 bg-bg-primary/95 backdrop-blur-md border-b border-divider-light">
       <div className="container-custom">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center">
             <img
-              src="https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/HELL-dana_logo.png"
+              src="https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/LOGO-purple_dana_ink_tattoo.png"
               alt="Dana Ink Logo"
               className="h-14 md:h-20 lg:h-24 w-auto"
             />
@@ -26,13 +26,13 @@ const Header = () => {
           <nav className="hidden md:flex items-center gap-8">
             <Link 
               to="/" 
-              className={`font-medium transition-colors ${isActive('/') ? 'text-dana-gold' : 'text-gray-300 hover:text-white'}`}
+              className={`font-medium transition-colors ${isActive('/') ? 'text-link-hover' : 'text-text-body hover:text-text-heading'}`}
             >
               Startseite
             </Link>
             <Link 
               to="/galerie" 
-              className={`font-medium transition-colors ${isActive('/galerie') ? 'text-dana-gold' : 'text-gray-300 hover:text-white'}`}
+              className={`font-medium transition-colors ${isActive('/galerie') ? 'text-link-hover' : 'text-text-body hover:text-text-heading'}`}
             >
               Galerie
             </Link>
@@ -52,18 +52,18 @@ const Header = () => {
         
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-gray-800">
+          <nav className="md:hidden py-4 border-t border-divider-light">
             <Link 
               to="/" 
               onClick={() => setIsMenuOpen(false)}
-              className={`block py-2 font-medium ${isActive('/') ? 'text-dana-gold' : 'text-gray-300'}`}
+              className={`block py-2 font-medium ${isActive('/') ? 'text-link-hover' : 'text-text-body'}`}
             >
               Startseite
             </Link>
             <Link 
               to="/galerie" 
               onClick={() => setIsMenuOpen(false)}
-              className={`block py-2 font-medium ${isActive('/galerie') ? 'text-dana-gold' : 'text-gray-300'}`}
+              className={`block py-2 font-medium ${isActive('/galerie') ? 'text-link-hover' : 'text-text-body'}`}
             >
               Galerie
             </Link>

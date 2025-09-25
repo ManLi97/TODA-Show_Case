@@ -57,8 +57,8 @@ const GalleryPage = () => {
     <div className="container-custom py-8">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-dana-gold mb-2">Galerie</h1>
-        <p className="text-xl text-gray-300">Entdecke meine Tattoo-Kunstwerke</p>
+        <h1 className="text-accent-purple mb-2">Galerie</h1>
+        <p className="text-xl text-text-body">Entdecke meine Tattoo-Kunstwerke</p>
       </div>
       
       {/* Controls Card */}
@@ -75,8 +75,8 @@ const GalleryPage = () => {
                 }}
                 className={`px-4 py-2 rounded-lg transition-all ${
                   selectedCategory === cat.id
-                    ? 'bg-dana-gold text-dana-dark font-semibold'
-                    : 'bg-dana-dark text-gray-300 hover:bg-dana-gray'
+                    ? 'bg-accent-purple text-text-heading font-semibold'
+                    : 'bg-bg-primary text-text-body hover:bg-bg-secondary'
                 }`}
               >
                 {cat.name}
@@ -90,8 +90,8 @@ const GalleryPage = () => {
               onClick={() => setViewMode('grid')}
               className={`p-2 rounded-lg transition-all ${
                 viewMode === 'grid'
-                  ? 'bg-dana-gold text-dana-dark'
-                  : 'bg-dana-dark text-gray-300 hover:bg-dana-gray'
+                  ? 'bg-accent-purple text-text-heading'
+                  : 'bg-bg-primary text-text-body hover:bg-bg-secondary'
               }`}
               aria-label="Grid Ansicht"
             >
@@ -101,8 +101,8 @@ const GalleryPage = () => {
               onClick={() => setViewMode('carousel')}
               className={`p-2 rounded-lg transition-all ${
                 viewMode === 'carousel'
-                  ? 'bg-dana-gold text-dana-dark'
-                  : 'bg-dana-dark text-gray-300 hover:bg-dana-gray'
+                  ? 'bg-accent-purple text-text-heading'
+                  : 'bg-bg-primary text-text-body hover:bg-bg-secondary'
               }`}
               aria-label="Carousel Ansicht"
             >
@@ -129,11 +129,11 @@ const GalleryPage = () => {
                 }}
               >
                 <div className={`
-                  relative overflow-hidden rounded-xl bg-gradient-to-br from-dana-gray to-dana-dark
+                  relative overflow-hidden rounded-xl bg-gradient-to-br from-bg-secondary to-bg-primary
                   ${item.size === 'large' ? 'aspect-[3/4]' : item.size === 'medium' ? 'aspect-square' : 'aspect-[4/3]'}
                 `}>
                   {/* Placeholder Image */}
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-600">
+                  <div className="absolute inset-0 flex items-center justify-center text-accent-gray">
                     <div className="text-center">
                       <div className="text-4xl mb-2">🎨</div>
                       <span className="text-sm">{item.title}</span>
@@ -141,8 +141,8 @@ const GalleryPage = () => {
                   </div>
                   
                   {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-dana-gold/0 group-hover:bg-dana-gold/90 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
-                    <div className="text-center text-dana-dark transform scale-95 group-hover:scale-100 transition-transform">
+                  <div className="absolute inset-0 bg-accent-purple/0 group-hover:bg-accent-purple/90 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                    <div className="text-center text-bg-primary transform scale-95 group-hover:scale-100 transition-transform">
                       <ZoomIn size={32} className="mx-auto mb-2" />
                       <h3 className="font-bold text-lg">{item.title}</h3>
                       <p className="text-sm">{item.description}</p>
@@ -160,7 +160,7 @@ const GalleryPage = () => {
             {/* Previous Button */}
             <button
               onClick={prevImage}
-              className="absolute left-4 z-10 p-3 bg-dana-dark/80 hover:bg-dana-gold hover:text-dana-dark rounded-full transition-all"
+              className="absolute left-4 z-10 p-3 bg-bg-primary/80 hover:bg-accent-purple hover:text-text-heading rounded-full transition-all"
               aria-label="Vorheriges Bild"
             >
               <ChevronLeft size={24} />
@@ -168,15 +168,15 @@ const GalleryPage = () => {
             
             {/* Current Image */}
             <div className="max-w-2xl mx-auto px-16">
-              <div className="relative aspect-[3/4] bg-gradient-to-br from-dana-gray to-dana-dark rounded-2xl overflow-hidden">
+              <div className="relative aspect-[3/4] bg-gradient-to-br from-bg-secondary to-bg-primary rounded-2xl overflow-hidden">
                 {/* Placeholder Image */}
-                <div className="absolute inset-0 flex items-center justify-center text-gray-500">
+                <div className="absolute inset-0 flex items-center justify-center text-text-body-2">
                   <div className="text-center">
                     <div className="text-8xl mb-4">🎨</div>
-                    <h3 className="text-2xl font-bold text-dana-gold mb-2">
+                    <h3 className="text-2xl font-bold text-accent-purple mb-2">
                       {filteredItems[currentIndex]?.title}
                     </h3>
-                    <p className="text-gray-400">
+                    <p className="text-text-body-2">
                       {filteredItems[currentIndex]?.description}
                     </p>
                   </div>
@@ -185,7 +185,7 @@ const GalleryPage = () => {
               
               {/* Image Info */}
               <div className="text-center mt-6">
-                <span className="text-dana-gold">
+                <span className="text-accent-purple">
                   {currentIndex + 1} / {filteredItems.length}
                 </span>
               </div>
@@ -207,8 +207,8 @@ const GalleryPage = () => {
               <button
                 key={item.id}
                 onClick={() => setCurrentIndex(index)}
-                className={`flex-shrink-0 w-20 h-20 rounded-lg bg-gradient-to-br from-dana-gray to-dana-dark transition-all ${
-                  currentIndex === index ? 'ring-2 ring-dana-gold' : 'opacity-60 hover:opacity-100'
+                className={`flex-shrink-0 w-20 h-20 rounded-lg bg-gradient-to-br from-bg-secondary to-bg-primary transition-all ${
+                  currentIndex === index ? 'ring-2 ring-accent-purple' : 'opacity-60 hover:opacity-100'
                 }`}
               >
                 <div className="w-full h-full flex items-center justify-center text-2xl">
@@ -230,20 +230,20 @@ const GalleryPage = () => {
             {/* Close Button */}
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute -top-12 right-0 text-white hover:text-dana-gold transition-colors"
+              className="absolute -top-12 right-0 text-white hover:text-accent-purple transition-colors"
               aria-label="Schließen"
             >
               <X size={32} />
             </button>
             
             {/* Image Container */}
-            <div className="bg-dana-card rounded-2xl p-4">
-              <div className="aspect-[3/4] bg-gradient-to-br from-dana-gray to-dana-dark rounded-xl flex items-center justify-center">
+            <div className="bg-bg-secondary rounded-2xl p-4">
+              <div className="aspect-[3/4] bg-gradient-to-br from-bg-secondary to-bg-primary rounded-xl flex items-center justify-center">
                 <div className="text-center">
                   <div className="text-8xl mb-4">🎨</div>
-                  <h2 className="text-3xl font-bold text-dana-gold mb-2">{selectedImage.title}</h2>
-                  <p className="text-xl text-gray-300">{selectedImage.description}</p>
-                  <p className="text-sm text-gray-500 mt-4">
+                  <h2 className="text-3xl font-bold text-accent-purple mb-2">{selectedImage.title}</h2>
+                  <p className="text-xl text-text-body">{selectedImage.description}</p>
+                  <p className="text-sm text-text-body-2 mt-4">
                     Kategorie: {categories.find(c => c.id === selectedImage.category)?.name}
                   </p>
                 </div>
@@ -256,12 +256,12 @@ const GalleryPage = () => {
       {/* Call to Action */}
       <Card className="mt-8 text-center">
         <h2 className="text-2xl mb-4">Gefällt dir meine Arbeit?</h2>
-        <p className="text-gray-300 mb-6">
+        <p className="text-text-body mb-6">
           Lass uns gemeinsam dein Traumtattoo verwirklichen!
         </p>
         <a
           href="/termin-buchen"
-          className="inline-block bg-dana-gold text-dana-dark px-8 py-3 rounded-lg font-semibold hover:bg-dana-beige transition-colors"
+          className="inline-block bg-cta text-white px-8 py-3 rounded-lg font-semibold hover:bg-cta-hover transition-colors"
         >
           Jetzt Termin buchen
         </a>

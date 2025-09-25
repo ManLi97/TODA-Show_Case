@@ -13,6 +13,52 @@ export default {
         'dana-dark': '#0F0F0F',
         'dana-gray': '#1A1A1A',
         'dana-card': '#242424',
+
+        /* === Global Dark Theme Palette === */
+        'bg-primary'   : '#111827',
+        'bg-primary-2' : '#121212',
+        'bg-secondary' : '#1f2937',
+
+        // text
+        'text-body'    : '#d1d5db',
+        'text-body-2'  : '#9ca3af',
+        'text-heading' : '#ffffff',
+        'link'         : '#d1d5db',
+        'link-hover'   : '#c084fc',
+
+        // CTA
+        'cta'          : '#9333ea',
+        'cta-hover'    : '#7e22ce',
+        'cta-border'   : '#a855f7',
+
+        // Accent group
+        'accent-purple'  : '#a855f7',
+        'accent-purple2' : '#c084fc',
+        'accent-teal'    : '#2dd4bf',
+        'accent-green'   : '#4ade80',
+        'accent-green2'  : '#22c55e',
+        'accent-gray'    : '#6b7280',
+
+        // Dividers / surfaces
+        'divider-light' : '#374151',
+
+        // States
+        'state-warning' : '#78350f80', // 50% opacity
+        'state-warning-fg' : '#fde68a',
+        'state-success' : '#14532d80',
+        'state-success-fg' : '#bbf7d0',
+        'state-error'   : '#7f1d1d80',
+        'state-error-fg': '#fecaca',
+      },
+      backgroundImage: {
+        'spotify-gradient': 'linear-gradient(to right, #111827, rgb(20 83 45 / 0.3))',
+        'featured-gradient': 'linear-gradient(to right, #111827, #581c87)',
+        'featured-overlay': 'linear-gradient(to top, #000000, rgb(0 0 0 / 0.8), transparent)',
+        'modal-header': 'linear-gradient(to right, #581c87, #6b21a8)',
+      },
+      boxShadow: {
+        'btn-cta': '0 0 0 2px #a855f7',
+        'card-accent': '0 4px 10px 0 rgb(168 85 247 / 0.15)',
       },
       fontFamily: {
         'sans': ['Inter', 'system-ui', 'sans-serif'],

@@ -45,13 +45,13 @@ const GallerySection = () => {
   return (
     <section id="galerie" className="container-custom mt-12">
       <Card>
-        <h2 className="text-dana-gold mb-8">Galerie</h2>
+        <h2 className="text-accent-purple mb-8">Galerie</h2>
         
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
           {galleryItems.map((item) => (
             <div 
               key={item.id} 
-              className="group relative aspect-square bg-gradient-to-br from-dana-gray to-dana-dark rounded-lg overflow-hidden cursor-pointer"
+              className="group relative aspect-square bg-gradient-to-br from-bg-secondary to-bg-primary rounded-lg overflow-hidden cursor-pointer"
             >
               {/* Image */}
               <img
@@ -61,9 +61,9 @@ const GallerySection = () => {
               />
               
               {/* Overlay on hover */}
-              <div className="absolute inset-0 bg-dana-gold/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center">
-                <span className="text-dana-dark font-semibold">{item.title}</span>
-                <span className="text-dana-dark/70 text-sm">{item.category}</span>
+              <div className="absolute inset-0 bg-accent-purple/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center">
+                <span className="text-bg-primary font-semibold">{item.title}</span>
+                <span className="text-bg-primary/70 text-sm">{item.category}</span>
               </div>
             </div>
           ))}

@@ -32,7 +32,7 @@ const BookingPage = () => {
   return (
     <div className="container-custom py-8">
       <div className="mb-8">
-        <h1 className="text-dana-gold mb-2">Termin buchen</h1>
+        <h1 className="text-accent-purple mb-2">Termin buchen</h1>
         <p className="text-xl text-gray-300">Wähle deinen Wunschtermin für dein neues Tattoo</p>
       </div>
       
@@ -41,7 +41,7 @@ const BookingPage = () => {
         <div className="lg:col-span-2">
           <Card>
             <div className="flex items-center gap-2 mb-6">
-              <CalendarDays className="text-dana-gold" size={24} />
+              <CalendarDays className="text-accent-purple" size={24} />
               <h2 className="text-xl font-semibold">Verfügbare Termine</h2>
             </div>
             <Calendar onDateSelect={handleDateSelect} bookedDates={bookedDates} />
@@ -53,7 +53,7 @@ const BookingPage = () => {
           {/* Booking Info */}
           <Card>
             <div className="flex items-center gap-2 mb-4">
-              <Info className="text-dana-gold" size={20} />
+              <Info className="text-accent-purple" size={20} />
               <h3 className="font-semibold">Buchungsinformationen</h3>
             </div>
             <ul className="space-y-2 text-sm text-gray-300">
@@ -67,7 +67,7 @@ const BookingPage = () => {
           {/* Studio Hours */}
           <Card>
             <div className="flex items-center gap-2 mb-4">
-              <Clock className="text-dana-gold" size={20} />
+              <Clock className="text-accent-purple" size={20} />
               <h3 className="font-semibold">Studio-Zeiten</h3>
             </div>
             <div className="space-y-2 text-sm text-gray-300">
@@ -95,13 +95,13 @@ const BookingPage = () => {
             <div className="space-y-2 text-sm">
               <a 
                 href="tel:+49123456789" 
-                className="block text-dana-gold hover:text-dana-beige transition-colors"
+                className="block text-link-hover hover:text-accent-purple2 transition-colors"
               >
                 📞 +49 123 456789
               </a>
               <a 
                 href="mailto:info@dana-ink.com" 
-                className="block text-dana-gold hover:text-dana-beige transition-colors"
+                className="block text-link-hover hover:text-accent-purple2 transition-colors"
               >
                 ✉️ info@dana-ink.com
               </a>

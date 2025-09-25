@@ -86,12 +86,12 @@ const InstagramSection = () => {
     <section className="container-custom mt-12">
       <Card>
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-dana-gold">Dana auf Instagram</h2>
+          <h2 className="text-accent-purple">Dana auf Instagram</h2>
           <a 
             href="https://instagram.com" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-gray-300 hover:text-dana-gold transition-colors"
+            className="flex items-center gap-2 text-text-body hover:text-link-hover transition-colors"
           >
             <Instagram size={20} />
             <span>@dana_ink</span>
@@ -139,7 +139,7 @@ const InstagramFeed = ({ highlights }) => {
         {highlights.map(({ id, src }) => (
           <div
             key={id}
-            className="relative aspect-[9/16] overflow-hidden rounded-lg bg-dana-gray/20"
+            className="relative aspect-[9/16] overflow-hidden rounded-lg bg-bg-secondary/20"
           >
             <VideoPost
               id={id}
