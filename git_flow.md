@@ -1,18 +1,5 @@
 # GIT COMMAND WORKFLOW
 
-## **Initialize Project**
-git init
-
-git add -A
-
-git commit -m "Initial commit - Dana Ink website"
-
-git remote add origin [your-github-repo-url]
-
-git push -u origin main
-
----
-
 ## 📘 **Manual: Create a fresh Git repository named `dana_ink` and push current project**
 
 1. **Open a terminal** in the project root (`website-dana`).
@@ -40,9 +27,9 @@ git push -u origin main
 6. **Create a new empty repository on GitHub** named **`dana_ink`**.
    • GitHub → New repo → Name: `dana_ink` → Keep it empty (no README, .gitignore, or licence).
 
-7. **Add the GitHub remote** (replace `YOUR_GITHUB_USERNAME`):
+7. **Add the GitHub remote**:
    ```bash
-   git remote add origin https://github.com/YOUR_GITHUB_USERNAME/dana_ink.git
+   git remote add origin https://github.com/Tomeksy/dana_ink
    ```
 
 8. **Push the local `main` branch** to GitHub:

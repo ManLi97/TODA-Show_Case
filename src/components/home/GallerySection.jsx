@@ -24,7 +24,7 @@ const GallerySection = () => {
     },
     {
       id: 4,
-      src: "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_1258.HEIC",
+      src: "https://v5.airtableusercontent.com/v3/u/45/45/1758808800000/ePqzkMVC3BnvUTkHqxPa7A/vrBY5GZTUo4GDWw1RYOly-0Ot9or-6Lggm-Hmn4vMSYOYyTNmEk68JOF_PqPZJujaC65McYctabZ7YRtMEuDV-HnD7KEpZjeOpf3uo9w-W_ntFUYus4svIdee6oBB_ghqRJUBJ8xSKv1zU-wzqCqtWx8wLq8X832w2ktWiHcKv4/mB14mAlHIYUpi3EeRoXvmFyCIQjYDdFba6Vgq1RSBLk",
       title: "Tattoo Preview",
       category: "Tattoo",
     },
