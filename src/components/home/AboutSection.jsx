@@ -7,7 +7,7 @@ const AboutSection = () => {
       <Card>
         <div className="grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <h2 className="text-dana-gold mb-2">Mit Dana</h2>
+            <h2 className="text-accent-purple mb-2">Mit Dana</h2>
             <p className="text-3xl mb-6">Dein Partner für individuelle Tattoo-Kunst</p>
             
             <p className="text-gray-300 mb-4">
@@ -32,7 +32,7 @@ const AboutSection = () => {
           
           <div className="relative">
             {/* Portrait Placeholder */}
-            <div className="aspect-square bg-gradient-to-br from-dana-gray to-dana-card rounded-2xl flex items-center justify-center">
+            <div className="aspect-square bg-gradient-to-br from-bg-secondary to-bg-secondary rounded-2xl flex items-center justify-center">
               <span className="text-gray-500 text-lg">Dana Portrait</span>
             </div>
           </div>

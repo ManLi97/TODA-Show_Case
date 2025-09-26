@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-dana-dark text-white antialiased;
+    @apply bg-bg-primary text-text-body antialiased;
   }
   
   h1 {
@@ -26,10 +26,10 @@
   }
   
   .btn-primary {
-    @apply bg-dana-gold text-dana-dark px-6 py-3 rounded-lg font-semibold hover:bg-dana-beige transition-colors duration-200;
+    @apply bg-cta text-white px-6 py-3 rounded-lg font-semibold border border-cta-border shadow-btn-cta hover:bg-cta-hover transition-colors duration-200;
   }
   
   .card {
-    @apply bg-dana-card rounded-2xl p-8 md:p-10 shadow-xl;
+    @apply bg-bg-secondary rounded-2xl p-8 md:p-10 shadow-xl;
   }
 }

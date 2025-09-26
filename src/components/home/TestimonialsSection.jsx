@@ -43,13 +43,13 @@ const TestimonialsSection = () => {
   return (
     <section className="container-custom mt-12">
       <Card>
-        <h2 className="text-dana-gold mb-8 text-center">Was unsere Kunden sagen</h2>
+        <h2 className="text-accent-purple mb-8 text-center">Was unsere Kunden sagen</h2>
         
         <div className="relative max-w-3xl mx-auto">
           <div className="flex items-center justify-between">
             <button 
               onClick={prevTestimonial}
-              className="p-2 rounded-lg bg-dana-dark hover:bg-dana-gold hover:text-dana-dark transition-colors"
+              className="p-2 rounded-lg bg-bg-primary hover:bg-accent-purple hover:text-text-heading transition-colors"
               aria-label="Vorheriges Testimonial"
             >
               <ChevronLeft size={24} />
@@ -60,7 +60,7 @@ const TestimonialsSection = () => {
                 {/* Stars */}
                 <div className="flex justify-center gap-1 mb-4">
                   {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                    <Star key={i} size={20} className="fill-dana-gold text-dana-gold" />
+                    <Star key={i} size={20} className="fill-accent-purple text-accent-purple" />
                   ))}
                 </div>
                 
@@ -70,7 +70,7 @@ const TestimonialsSection = () => {
                 </p>
                 
                 {/* Name */}
-                <p className="font-semibold text-dana-gold">
+                <p className="font-semibold text-accent-purple">
                   {testimonials[currentIndex].name}
                 </p>
               </div>
@@ -78,7 +78,7 @@ const TestimonialsSection = () => {
             
             <button 
               onClick={nextTestimonial}
-              className="p-2 rounded-lg bg-dana-dark hover:bg-dana-gold hover:text-dana-dark transition-colors"
+              className="p-2 rounded-lg bg-bg-primary hover:bg-accent-purple hover:text-text-heading transition-colors"
               aria-label="Nächstes Testimonial"
             >
               <ChevronRight size={24} />
@@ -92,7 +92,7 @@ const TestimonialsSection = () => {
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 className={`w-2 h-2 rounded-full transition-colors ${
-                  index === currentIndex ? 'bg-dana-gold' : 'bg-gray-600'
+                  index === currentIndex ? 'bg-accent-purple' : 'bg-accent-gray'
                 }`}
                 aria-label={`Gehe zu Testimonial ${index + 1}`}
               />

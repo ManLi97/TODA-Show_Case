@@ -65,18 +65,18 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
   
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-      <div className="bg-dana-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-bg-secondary rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 bg-dana-card border-b border-gray-700 p-6 flex items-center justify-between">
+        <div className="sticky top-0 bg-bg-secondary border-b border-divider-light p-6 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-dana-gold">Termin buchen</h2>
-            <p className="text-gray-400 mt-1">
+            <h2 className="text-2xl font-bold text-accent-purple">Termin buchen</h2>
+            <p className="text-text-body-2 mt-1">
               {selectedDate && format(selectedDate, 'EEEE, dd. MMMM yyyy', { locale: de })}
             </p>
           </div>
           <button 
             onClick={onClose}
-            className="p-2 rounded-lg hover:bg-dana-dark transition-colors"
+            className="p-2 rounded-lg hover:bg-bg-primary transition-colors"
           >
             <X size={24} />
           </button>
@@ -86,13 +86,13 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
         <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6">
           {/* Name */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-text-body mb-2">
               Name *
             </label>
             <input
               type="text"
               {...register('name', { required: 'Name ist erforderlich' })}
-              className="w-full px-4 py-2 bg-dana-dark rounded-lg border border-gray-600 focus:border-dana-gold focus:outline-none"
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
             />
             {errors.name && (
               <p className="text-red-400 text-sm mt-1">{errors.name.message}</p>
@@ -101,7 +101,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
           
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-text-body mb-2">
               E-Mail *
             </label>
             <input
@@ -113,7 +113,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
                   message: 'Ungültige E-Mail-Adresse'
                 }
               })}
-              className="w-full px-4 py-2 bg-dana-dark rounded-lg border border-gray-600 focus:border-dana-gold focus:outline-none"
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
             />
             {errors.email && (
               <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>
@@ -122,13 +122,13 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
           
           {/* Phone */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-text-body mb-2">
               Telefon *
             </label>
             <input
               type="tel"
               {...register('telefon', { required: 'Telefonnummer ist erforderlich' })}
-              className="w-full px-4 py-2 bg-dana-dark rounded-lg border border-gray-600 focus:border-dana-gold focus:outline-none"
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
             />
             {errors.telefon && (
               <p className="text-red-400 text-sm mt-1">{errors.telefon.message}</p>
@@ -137,13 +137,13 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
           
           {/* Tattoo Description */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-text-body mb-2">
               Tattoo-Beschreibung *
             </label>
             <textarea
               {...register('beschreibung', { required: 'Beschreibung ist erforderlich' })}
               rows={4}
-              className="w-full px-4 py-2 bg-dana-dark rounded-lg border border-gray-600 focus:border-dana-gold focus:outline-none resize-none"
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none resize-none"
               placeholder="Beschreibe deine Tattoo-Idee..."
             />
             {errors.beschreibung && (
@@ -153,12 +153,12 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
           
           {/* Body Part */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-text-body mb-2">
               Gewünschte Körperstelle *
             </label>
             <select
               {...register('koerperstelle', { required: 'Körperstelle ist erforderlich' })}
-              className="w-full px-4 py-2 bg-dana-dark rounded-lg border border-gray-600 focus:border-dana-gold focus:outline-none"
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
             >
               <option value="">Bitte wählen...</option>
               <option value="arm">Arm</option>
@@ -178,7 +178,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
           
           {/* Size */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-text-body mb-2">
               Ungefähre Größe *
             </label>
             <div className="space-y-2">
@@ -187,7 +187,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
                   type="radio"
                   value="klein"
                   {...register('groesse', { required: 'Größe ist erforderlich' })}
-                  className="mr-2 text-dana-gold"
+                  className="mr-2 text-accent-purple"
                 />
                 <span>Klein (bis 5cm)</span>
               </label>
@@ -196,7 +196,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
                   type="radio"
                   value="mittel"
                   {...register('groesse', { required: 'Größe ist erforderlich' })}
-                  className="mr-2 text-dana-gold"
+                  className="mr-2 text-accent-purple"
                 />
                 <span>Mittel (5-15cm)</span>
               </label>
@@ -205,7 +205,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
                   type="radio"
                   value="gross"
                   {...register('groesse', { required: 'Größe ist erforderlich' })}
-                  className="mr-2 text-dana-gold"
+                  className="mr-2 text-accent-purple"
                 />
                 <span>Groß (über 15cm)</span>
               </label>
@@ -217,7 +217,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
           
           {/* File Upload */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-text-body mb-2">
               Referenzbild hochladen
             </label>
             <div className="relative">
@@ -230,7 +230,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
               />
               <label
                 htmlFor="file-upload"
-                className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-dana-dark rounded-lg border border-gray-600 hover:border-dana-gold cursor-pointer transition-colors"
+                className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light hover:border-accent-purple cursor-pointer transition-colors"
               >
                 <Upload size={20} />
                 {uploadedFile ? uploadedFile.name : 'Datei auswählen'}
@@ -259,8 +259,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
             disabled={isSubmitting || submitStatus === 'success'}
             className={`w-full py-3 rounded-lg font-semibold transition-colors ${
               isSubmitting || submitStatus === 'success'
-                ? 'bg-gray-600 cursor-not-allowed'
-                : 'bg-dana-gold text-dana-dark hover:bg-dana-beige'
+                ? 'bg-accent-gray cursor-not-allowed'
+                : 'bg-cta text-white hover:bg-cta-hover'
             }`}
           >
             {isSubmitting ? 'Wird gesendet...' : 'Termin buchen'}
