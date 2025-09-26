@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import Card from '../common/Card'
 import Button from '../common/Button'
 
 const GallerySection = () => {
+  const [selected, setSelected] = useState(null)
+
   // Gallery preview images
   const galleryItems = [
     {
@@ -24,7 +27,7 @@ const GallerySection = () => {
     },
     {
       id: 4,
-      src: "https://v5.airtableusercontent.com/v3/u/45/45/1758808800000/ePqzkMVC3BnvUTkHqxPa7A/vrBY5GZTUo4GDWw1RYOly-0Ot9or-6Lggm-Hmn4vMSYOYyTNmEk68JOF_PqPZJujaC65McYctabZ7YRtMEuDV-HnD7KEpZjeOpf3uo9w-W_ntFUYus4svIdee6oBB_ghqRJUBJ8xSKv1zU-wzqCqtWx8wLq8X832w2ktWiHcKv4/mB14mAlHIYUpi3EeRoXvmFyCIQjYDdFba6Vgq1RSBLk",
+      src: "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/nina_ohr_tattoo.jpg",
       title: "Tattoo Preview",
       category: "Tattoo",
     },
@@ -49,8 +52,10 @@ const GallerySection = () => {
         
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
           {galleryItems.map((item) => (
-            <div 
-              key={item.id} 
+            <button
+              type="button"
+              key={item.id}
+              onClick={() => setSelected(item)}
               className="group relative aspect-square bg-gradient-to-br from-bg-secondary to-bg-primary rounded-lg overflow-hidden cursor-pointer"
             >
               {/* Image */}
@@ -65,7 +70,7 @@ const GallerySection = () => {
                 <span className="text-bg-primary font-semibold">{item.title}</span>
                 <span className="text-bg-primary/70 text-sm">{item.category}</span>
               </div>
-            </div>
+            </button>
           ))}
         </div>
         
@@ -75,6 +80,41 @@ const GallerySection = () => {
           </Button>
         </div>
       </Card>
+
+      {/* Lightbox Modal */}
+      {selected && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+          onClick={() => setSelected(null)}
+        >
+          <div className="relative max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
+            {/* Close Button */}
+            <button
+              onClick={() => setSelected(null)}
+              className="absolute -top-12 right-0 text-white hover:text-accent-purple transition-colors"
+              aria-label="Schließen"
+            >
+              ×
+            </button>
+            
+            {/* Image Container */}
+            <div className="bg-bg-secondary rounded-2xl p-4">
+              <div className="relative rounded-xl overflow-hidden aspect-[3/4] md:aspect-video">
+                <img
+                  src={selected.src}
+                  alt={selected.title}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </div>
+              {/* Caption */}
+              <div className="mt-4 text-center">
+                <h3 className="text-2xl font-bold text-accent-purple mb-1">{selected.title}</h3>
+                <p className="text-text-body">{selected.category}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

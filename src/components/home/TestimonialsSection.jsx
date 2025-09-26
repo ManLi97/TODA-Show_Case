@@ -8,28 +8,22 @@ const TestimonialsSection = () => {
   const testimonials = [
     {
       id: 1,
-      name: "Sarah M.",
+      name: "Lena H.",
       rating: 5,
-      text: "Dana ist eine unglaublich talentierte Künstlerin! Sie hat meine Idee perfekt umgesetzt und dabei noch eigene kreative Vorschläge eingebracht. Die Atmosphäre im Studio ist super entspannt und hygienisch einwandfrei."
+      text: "Super liebe Tätowiererin, tolle Beratung und sehr saubere Arbeit. Ich habe mich rundum wohlgefühlt – das Ergebnis ist hat meine Erwartungen zu 100% übertroffen ☺️ Absolute Empfehlung!"
     },
     {
       id: 2,
-      name: "Michael K.",
+      name: "Tom S.",
       rating: 5,
-      text: "Mein erstes Tattoo bei Dana und definitiv nicht mein letztes! Die Beratung war ausführlich, sie hat sich viel Zeit genommen und alle meine Fragen beantwortet. Das Ergebnis übertrifft meine Erwartungen!"
+      text: "Ich war heute spontan zum tätowieren bei Dana und mein tattoo wurde sowas von genau und detailliert gemacht. Ich bin total begeistert, Dana ist super lieb und ich bin mehr als zufrieden mit dem tattoo!"
     },
     {
       id: 3,
-      name: "Lisa B.",
+      name: "Olivia",
       rating: 5,
-      text: "Absolut professionell von Anfang bis Ende. Dana hat ein Händchen für Details und arbeitet sehr präzise. Die Nachsorge-Beratung war auch top. Kann ich nur weiterempfehlen!"
+      text: "Bin super zufrieden, tolle Beratung! Ich habe mein tattoo bei Dana stechen lassen sie hat mir ein tolles Motiv zusammengestellt und mit viel Geduld geschaut wie es am besten aussieht Dankeschön 😊❤️"
     },
-    {
-      id: 4,
-      name: "Thomas W.",
-      rating: 5,
-      text: "Nach langem Suchen habe ich endlich meine Tattoo-Künstlerin gefunden! Dana versteht es, Visionen in Kunstwerke zu verwandeln. Faire Preise und erstklassige Qualität."
-    }
   ]
   
   const nextTestimonial = () => {
