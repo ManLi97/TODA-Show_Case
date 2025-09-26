@@ -57,27 +57,22 @@ const InstagramSection = () => {
   const highlights = [
     {
       id: 1,
-      src:
-        'https://v5.airtableusercontent.com/v3/u/45/45/1758816000000/YRouQc1qiJGXsnT-Czbpog/jYo41h04Pi1TpA4QqJ2OyeTBNoqPsR7h6coh1HjY_2dHSaN90q5mlrM9K4rozCHrjHeIkxYHsAcaSyR7J-eRiNUA6cqQzZGOCYkYT5AmFpE6NSXRCc4pURFxDqvOCztQUoxXnDNfVoTQ6EtEFe5J2JfI4dHXQECpLqbFvxY5LNIwnDWgtIoCtr39K-xAbbCn/041x34dOYUjnadvdENCR3eiQFF6tKoufh4vw_Sy8y34',
+      src: 'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/insta_feed_videos/f2be8dddbaf84117b9de27cf825f1541.MOV',
       poster: '/placeholder_poster.jpg',
     },
-    // Duplicate the same source for placeholders until additional links provided
     {
       id: 2,
-      src:
-        'https://v5.airtableusercontent.com/v3/u/45/45/1758816000000/DHwmP3Gfom2QUrMIjoXqEw/uULaJG7NedwX4FsWktYs0si0I54pCS3glABdm8AxDA6lc6o1YV_7zjm5cPViuo23wA8-ia3UQuCzLGa4twucaTqFb0-WnyoowVT6CBWfcXZJ1UBdKvzOAyRziuS0S288CGPErgCLfy4lNIdAbLo7BFkm-ZDIr8pAA11EeW_y_bqkz8ZC_gfbWj0m7XCYpXzs/nY130sKnKPd2OVjbBUZJqq1Fz4BeCCIw8R406vPn2oY',
+      src: 'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/insta_feed_videos/b1a40918971f483da8c45c9e9a9c707e.MOV',
       poster: '/placeholder_poster.jpg',
     },
     {
       id: 3,
-      src:
-        'https://v5.airtableusercontent.com/v3/u/45/45/1758816000000/ydbpbEWuNpC_hgMWjAJ2gQ/6tft7Ff8cilMWioE6S4_CJyOzqeHkoXTSDr-3YKkNJwvmte66kzrTvzUEC9HhfT7k5Bs1pCqufpdvt0ZedcdAAWSn1tIJVRt7pmMijRdl6b2Azx20FT3Ibmj3wpaLVTod5P-uqFxtr79slYhTWF-6qZZg-HTeKUNr9-coALxl1_ueCY5M1DFsA0rV3clOuFv/Rl_sTaitcihX1L5I0YeKJG9LteKC1Ho2Q3iZDC6GOD8',
+      src: 'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/insta_feed_videos/836290824b8549fab8edfc3e897f8cb1.MOV',
       poster: '/placeholder_poster.jpg',
     },
     {
       id: 4,
-      src:
-        'https://v5.airtableusercontent.com/v3/u/45/45/1758816000000/Y3bsC7uhZhdSDkMHDmtyFA/7iFE709MpdbAhckLUDHD9iUIhP304VnqQY1BJhaO9TeXS0cB4lFwqqEw3SGMis16kEQKWr4fsX0UL3LddvhLpEDcKBXCPD4vDN5Q3zDhYd-b7SiBjthBnyRs2vY3f4_GIUBkm92HswuSFbLKxkUzLRZajCsL1nswzMyh-yXmZdGlsadHsNsHuBnahumB_q-v/uLVVuSEnfoBVPFYbnF5Dbtk-zBbPb1gTDQGbDKkZj2s',
+      src: 'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/insta_feed_videos/2b2462c7e0fd4ab29ceb8d1982b5987c.MOV',
       poster: '/placeholder_poster.jpg',
     },
   ]

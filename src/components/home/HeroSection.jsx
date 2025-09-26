@@ -7,7 +7,7 @@ const HeroSection = () => {
         {/* Background Image */}
         <img
           src="https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/hero+image_dana_website.jpg"
-          alt="Dana beim Tätowieren"
+          alt="Dana im Tattoo Studio Deutschland"
           className="absolute inset-0 w-full h-full object-cover rounded-2xl"
         />
         {/* Background Image Placeholder */}
@@ -24,13 +24,13 @@ const HeroSection = () => {
             
             <div className="flex flex-wrap gap-4 mb-8 justify-end">
               <span className="bg-accent-purple/20 text-accent-purple px-4 py-2 rounded-lg font-medium">
-                Nachsorge
-              </span>
-              <span className="bg-accent-purple/20 text-accent-purple px-4 py-2 rounded-lg font-medium">
                 Hygiene
               </span>
               <span className="bg-accent-purple/20 text-accent-purple px-4 py-2 rounded-lg font-medium">
-                Professionalität
+                Kundenorientiert
+              </span>
+              <span className="bg-accent-purple/20 text-accent-purple px-4 py-2 rounded-lg font-medium">
+                Nachsorge
               </span>
             </div>
             

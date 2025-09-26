@@ -10,31 +10,169 @@ const GalleryPage = () => {
   // Categories
   const categories = [
     { id: 'alle', name: 'Alle Arbeiten' },
-    { id: 'realismus', name: 'Realismus' },
-    { id: 'blackgrey', name: 'Black & Grey' },
-    { id: 'fineline', name: 'Fine Line' },
-    { id: 'geometric', name: 'Geometrisch' },
-    { id: 'watercolor', name: 'Watercolor' },
-    { id: 'mandala', name: 'Mandala' },
+    { id: 'ear-face-hand', name: 'Ear/Face/Hand' },
+    { id: 'ornamental', name: 'Ornamental' },
+    { id: 'dotwork', name: 'Dotwork' },
+    { id: 'sonstiges', name: 'Sonstiges' },
   ]
   
-  // Gallery items with categories
+  /* ------------------------------------------------------------------
+   * Galerie-Daten nach Kategorie (einfach erweiterbar)
+   * Füge neue Objekte in der jeweiligen Kategorie-Konstante hinzu.
+   * ----------------------------------------------------------------*/
+
+  // Ear / Face / Hand – max 10 Bilder
+  const earFaceHand = [
+    {
+      id: 1,
+      title: 'Ohr Tattoo',
+      size: 'medium',
+      description: 'Fineline/Dotwork Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/nina_ohr_tattoo.jpg',
+    },
+    {
+      id: 2,
+      title: 'Gesichts Tattoo',
+      size: 'large',
+      description: 'Mandala Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large1.jpg',
+    },
+    {
+      id: 3,
+      title: 'Hand Tattoo',
+      size: 'small',
+      description: 'Ornamental Hand Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/1.jpg',
+    },
+    {
+      id: 4,
+      title: 'Gesichts Tattoo',
+      size: 'medium',
+      description: 'Mandala Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large2.jpg',
+    },
+    {
+      id: 5,
+      title: 'Gesichts Tattoo',
+      size: 'small',
+      description: 'Ornamental Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/5.jpg',
+    },
+    {
+      id: 6,
+      title: 'Gesichts Tattoo',
+      size: 'medium',
+      description: 'Mandala Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/4.jpg',
+    },
+    {
+      id: 7,
+      title: 'Ohr Tattoo',
+      size: 'large',
+      description: 'Fineline/Dotwork Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large3.jpg',
+    },
+    {
+      id: 8,
+      title: 'Gesichts Tattoo',
+      size: 'small',
+      description: 'Mandala Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/2.jpg',
+    },
+    {
+      id: 9,
+      title: 'Hand Tattoo',
+      size: 'medium',
+      description: 'Ornamental Finger Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/3.jpg',
+    },
+    {
+      id: 10,
+      title: 'Ohr Tattoo',
+      size: 'medium',
+      description: 'Fineline/Dotwork Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large4.jpg',
+    },
+    {
+      id: 11,
+      title: 'Ohr Tattoo',
+      size: 'small',
+      description: 'Dotwork Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/6.jpg',
+    },
+    {
+      id: 12,
+      title: 'Hand Tattoo',
+      size: 'medium',
+      description: 'Fineline Tattoo',
+      image:
+        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large11.jpg',
+    },
+    // …weitere Ear/Face/Hand Bilder hier einfügen
+  ]
+  
+  const ornamental = [
+    {
+      id: 101,
+      title: 'Ornamentaler Sleeve',
+      size: 'large',
+      description: 'Ornamentaler Arm Sleeve',
+    },
+    {
+      id: 102,
+      title: 'Blumen Ornament',
+      size: 'medium',
+      description: 'Floral Ornament',
+    },
+  ]
+
+  const dotwork = [
+    {
+      id: 201,
+      title: 'Dotwork Schädel',
+      size: 'medium',
+      description: 'Dotwork Totenkopf',
+    },
+    {
+      id: 202,
+      title: 'Geometrisches Dotwork',
+      size: 'medium',
+      description: 'Geometrisches Muster in Dotwork',
+    },
+  ]
+
+  const sonstiges = [
+    {
+      id: 301,
+      title: 'Freestyle Tattoo',
+      size: 'medium',
+      description: 'Individuelles Freestyle Design',
+    },
+    {
+      id: 302,
+      title: 'Kalligrafie',
+      size: 'small',
+      description: 'Schriftzug in Freestyle',
+    },
+  ]
+
+  // Gesamt-Array inkl. category-Feld erzeugen
   const galleryItems = [
-    { id: 1, title: "Löwen Portrait", category: "realismus", size: "large", description: "Realistisches Löwen Portrait am Oberarm" },
-    { id: 2, title: "Geometrischer Wolf", category: "geometric", size: "medium", description: "Minimalistisches Wolf Design" },
-    { id: 3, title: "Rose Fine Line", category: "fineline", size: "small", description: "Zarte Rose am Handgelenk" },
-    { id: 4, title: "Sleeve Black & Grey", category: "blackgrey", size: "large", description: "Vollständiger Arm Sleeve" },
-    { id: 5, title: "Mandala Rücken", category: "mandala", size: "large", description: "Großes Mandala am Rücken" },
-    { id: 6, title: "Watercolor Vogel", category: "watercolor", size: "medium", description: "Bunter Kolibri" },
-    { id: 7, title: "Portrait Frau", category: "realismus", size: "medium", description: "Fotorealistisches Portrait" },
-    { id: 8, title: "Geometrische Katze", category: "geometric", size: "small", description: "Abstrakte Katze" },
-    { id: 9, title: "Blumen Fine Line", category: "fineline", size: "medium", description: "Blumenstrauß am Unterarm" },
-    { id: 10, title: "Totenkopf", category: "blackgrey", size: "medium", description: "Detaillierter Totenkopf" },
-    { id: 11, title: "Mandala Hand", category: "mandala", size: "small", description: "Handmandala" },
-    { id: 12, title: "Watercolor Schmetterling", category: "watercolor", size: "small", description: "Bunter Schmetterling" },
-    { id: 13, title: "Tiger Portrait", category: "realismus", size: "large", description: "Tiger am Oberschenkel" },
-    { id: 14, title: "Sacred Geometry", category: "geometric", size: "medium", description: "Heilige Geometrie" },
-    { id: 15, title: "Schrift Fine Line", category: "fineline", size: "small", description: "Kalligrafie Tattoo" },
+    ...earFaceHand.map((i) => ({ ...i, category: 'ear-face-hand' })),
+    ...ornamental.map((i) => ({ ...i, category: 'ornamental' })),
+    ...dotwork.map((i) => ({ ...i, category: 'dotwork' })),
+    ...sonstiges.map((i) => ({ ...i, category: 'sonstiges' })),
   ]
   
   // Filter items by category
@@ -129,16 +267,23 @@ const GalleryPage = () => {
                 }}
               >
                 <div className={`
-                  relative overflow-hidden rounded-xl bg-gradient-to-br from-bg-secondary to-bg-primary
+                  relative overflow-hidden rounded-xl bg-dana-gray/10
                   ${item.size === 'large' ? 'aspect-[3/4]' : item.size === 'medium' ? 'aspect-square' : 'aspect-[4/3]'}
                 `}>
-                  {/* Placeholder Image */}
-                  <div className="absolute inset-0 flex items-center justify-center text-accent-gray">
-                    <div className="text-center">
-                      <div className="text-4xl mb-2">🎨</div>
-                      <span className="text-sm">{item.title}</span>
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-gray-600">
+                      <div className="text-center">
+                        <div className="text-4xl mb-2">🎨</div>
+                        <span className="text-sm">{item.title}</span>
+                      </div>
                     </div>
-                  </div>
+                  )}
                   
                   {/* Hover Overlay */}
                   <div className="absolute inset-0 bg-accent-purple/0 group-hover:bg-accent-purple/90 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
@@ -168,19 +313,26 @@ const GalleryPage = () => {
             
             {/* Current Image */}
             <div className="max-w-2xl mx-auto px-16">
-              <div className="relative aspect-[3/4] bg-gradient-to-br from-bg-secondary to-bg-primary rounded-2xl overflow-hidden">
-                {/* Placeholder Image */}
-                <div className="absolute inset-0 flex items-center justify-center text-text-body-2">
-                  <div className="text-center">
-                    <div className="text-8xl mb-4">🎨</div>
-                    <h3 className="text-2xl font-bold text-accent-purple mb-2">
-                      {filteredItems[currentIndex]?.title}
-                    </h3>
-                    <p className="text-text-body-2">
-                      {filteredItems[currentIndex]?.description}
-                    </p>
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
+                {filteredItems[currentIndex]?.image ? (
+                  <img
+                    src={filteredItems[currentIndex].image}
+                    alt={filteredItems[currentIndex].title}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-gray-500 bg-dana-gray/20">
+                    <div className="text-center">
+                      <div className="text-8xl mb-4">🎨</div>
+                      <h3 className="text-2xl font-bold text-dana-gold mb-2">
+                        {filteredItems[currentIndex]?.title}
+                      </h3>
+                      <p className="text-gray-400">
+                        {filteredItems[currentIndex]?.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
               
               {/* Image Info */}
@@ -237,16 +389,36 @@ const GalleryPage = () => {
             </button>
             
             {/* Image Container */}
-            <div className="bg-bg-secondary rounded-2xl p-4">
-              <div className="aspect-[3/4] bg-gradient-to-br from-bg-secondary to-bg-primary rounded-xl flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-8xl mb-4">🎨</div>
-                  <h2 className="text-3xl font-bold text-accent-purple mb-2">{selectedImage.title}</h2>
-                  <p className="text-xl text-text-body">{selectedImage.description}</p>
-                  <p className="text-sm text-text-body-2 mt-4">
-                    Kategorie: {categories.find(c => c.id === selectedImage.category)?.name}
-                  </p>
-                </div>
+            <div className="bg-bg-secondary rounded-2xl p-4" onClick={(e) => e.stopPropagation()}>
+              <div className={`relative rounded-xl overflow-hidden ${
+                selectedImage.size === 'large' ? 'aspect-[3/4]' : selectedImage.size === 'medium' ? 'aspect-square' : 'aspect-[4/3]'
+              }`}>
+                {selectedImage.image ? (
+                  <img
+                    src={selectedImage.image}
+                    alt={selectedImage.title}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-gray-500 bg-dana-gray/20">
+                    <div className="text-center">
+                      <div className="text-8xl mb-4">🎨</div>
+                      <h2 className="text-3xl font-bold text-accent-purple mb-2">{selectedImage.title}</h2>
+                      <p className="text-xl text-text-body">{selectedImage.description}</p>
+                      <p className="text-sm text-text-body-2 mt-4">
+                        Kategorie: {categories.find(c => c.id === selectedImage.category)?.name}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+              {/* Caption */}
+              <div className="mt-4 text-center">
+                <h2 className="text-2xl font-bold text-accent-purple mb-1">{selectedImage.title}</h2>
+                <p className="text-text-body">{selectedImage.description}</p>
+                <p className="text-sm text-text-body-2 mt-2">
+                  Kategorie: {categories.find(c => c.id === selectedImage.category)?.name}
+                </p>
               </div>
             </div>
           </div>
