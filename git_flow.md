@@ -48,5 +48,39 @@ Done! Your project is now version-controlled and live on GitHub under `dana_ink`
 ```bash
 git add -A
 git commit -m "Describe your change"
-git push
+git push origin ( name of your working branch )
+```
+
+----------------------
+
+## Dev Git Workflow - New working Branch & Merging
+
+```bash
+git add -A
+git commit -m "Describe your change"
+git push origin ( name of your working branch )
+```
+
+```bash
+git status
+```
+
+```bash
+git checkout main
+git pull origin main
+```
+
+```bash
+git merge change/color-scheme
+```
+
+**FINAL COMMAND**
+```bash
+git push origin main
+```
+
+**DELETE & CLEAN UP**
+```bash
+git branch -d change/color-scheme
+git push origin --delete change/color-scheme
 ```
