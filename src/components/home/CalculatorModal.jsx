@@ -30,7 +30,6 @@ const COLOR_OPTIONS = [
 
 const CalculatorModal = ({ isOpen, onClose }) => {
   const [step, setStep] = useState(1) // 1-5 (5 = success screen)
-  const [selectedBodyPart, setSelectedBodyPart] = useState(null)
   const [selectedStyle, setSelectedStyle] = useState(null)
   const [selectedSize, setSelectedSize] = useState(null)
   const [selectedColor, setSelectedColor] = useState(null)
@@ -62,15 +61,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
     }
   }
 
-  const handleBodyPartSelect = (bodyPart) => {
-    setSelectedBodyPart(bodyPart)
-  }
-
   const handleContinueFromStep1 = () => {
-    if (!selectedBodyPart) {
-      displayToast('error', 'Bitte wähle eine Körperstelle aus')
-      return
-    }
     setStep(2)
   }
 
@@ -172,7 +163,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
         name: data.name,
         email: data.email,
         phone: data.phone,
-        bodyPart: selectedBodyPart || 'Nicht angegeben',
+        bodyPart: 'Nicht angegeben',
         style: selectedStyle,
         size: selectedSize,
         color: selectedColor,
@@ -204,7 +195,6 @@ const CalculatorModal = ({ isOpen, onClose }) => {
 
   const handleClose = () => {
     setStep(1)
-    setSelectedBodyPart(null)
     setSelectedStyle(null)
     setSelectedSize(null)
     setSelectedColor(null)
