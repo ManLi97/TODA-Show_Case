@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Calculator, Wallet } from 'lucide-react'
 import Card from '../common/Card'
 import BudgetModal from './BudgetModal'
+import CalculatorModal from './CalculatorModal'
 
 const PriceCalculatorSection = () => {
   const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false)
@@ -46,31 +47,11 @@ const PriceCalculatorSection = () => {
         onOpenCalculator={() => setIsCalculatorModalOpen(true)}
       />
 
-      {/* Calculator Modal Placeholder */}
-      {isCalculatorModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="bg-bg-secondary rounded-2xl max-w-2xl w-full p-8">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-accent-purple">Preiskalkulator</h2>
-              <button
-                onClick={() => setIsCalculatorModalOpen(false)}
-                className="p-2 rounded-lg hover:bg-bg-primary transition-colors"
-              >
-                <Calculator size={24} />
-              </button>
-            </div>
-            <div className="text-center py-12">
-              <Calculator size={64} className="mx-auto mb-4 text-accent-purple opacity-50" />
-              <p className="text-gray-400 text-lg">
-                Dieser Bereich wird in Kürze entwickelt.
-              </p>
-              <p className="text-gray-500 text-sm mt-4">
-                Hier kannst du bald dein Tattoo nach Größe, Komplexität und Platzierung kalkulieren lassen.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Calculator Modal */}
+      <CalculatorModal
+        isOpen={isCalculatorModalOpen}
+        onClose={() => setIsCalculatorModalOpen(false)}
+      />
     </>
   )
 }
