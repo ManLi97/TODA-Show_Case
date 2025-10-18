@@ -1,26 +1,18 @@
 import { useState } from 'react'
-import { X, Upload, Check, AlertCircle } from 'lucide-react'
+import { X, Check, AlertCircle } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { format } from 'date-fns'
 import { de } from 'date-fns/locale'
-import { submitBookingToAirTable } from '../../utils/api'
+import { submitBookingToSupabase } from '../../utils/api'
 
-const BookingModal = ({ isOpen, onClose, selectedDate }) => {
+const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null) // 'success' | 'error' | null
-  const [uploadedFile, setUploadedFile] = useState(null)
   const [errorMessage, setErrorMessage] = useState('')
   
   const { register, handleSubmit, formState: { errors }, reset } = useForm()
   
   if (!isOpen) return null
-  
-  const handleFileChange = (e) => {
-    const file = e.target.files[0]
-    if (file) {
-      setUploadedFile(file)
-    }
-  }
   
   const onSubmit = async (data) => {
     setIsSubmitting(true)
@@ -28,14 +20,22 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
     setErrorMessage('')
     
     try {
-      // Submit to AirTable
-      const result = await submitBookingToAirTable(data, selectedDate, uploadedFile)
+      // Submit to Supabase
+      const result = await submitBookingToSupabase({
+        ...data,
+        selectedDate: selectedDate
+      })
       
       if (result.success) {
         setSubmitStatus('success')
+        
+        // Refresh parent calendar
+        if (onBookingSuccess) {
+          onBookingSuccess()
+        }
+        
         setTimeout(() => {
           reset()
-          setUploadedFile(null)
           onClose()
           setSubmitStatus(null)
           setErrorMessage('')
@@ -105,135 +105,161 @@ const BookingModal = ({ isOpen, onClose, selectedDate }) => {
             </div>
           </div>
           
-          {/* Phone */}
+          {/* Birth Date */}
           <div>
             <label className="block text-sm font-medium text-text-body mb-2">
-              Telefon *
+              Geburtsdatum *
             </label>
             <input
-              type="tel"
-              {...register('telefon', { required: 'Telefonnummer ist erforderlich' })}
+              type="date"
+              {...register('birthDate', { 
+                required: 'Geburtsdatum ist erforderlich',
+                validate: (value) => {
+                  const today = new Date()
+                  const birthDate = new Date(value)
+                  const age = today.getFullYear() - birthDate.getFullYear()
+                  const monthDiff = today.getMonth() - birthDate.getMonth()
+                  const dayDiff = today.getDate() - birthDate.getDate()
+                  const actualAge = monthDiff < 0 || (monthDiff === 0 && dayDiff < 0) ? age - 1 : age
+                  return actualAge >= 18 || 'Du musst mindestens 18 Jahre alt sein'
+                }
+              })}
               className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
             />
-            {errors.telefon && (
-              <p className="text-red-400 text-sm mt-1">{errors.telefon.message}</p>
+            {errors.birthDate && (
+              <p className="text-red-400 text-sm mt-1">{errors.birthDate.message}</p>
             )}
           </div>
           
-          {/* Tattoo Description */}
-          <div>
-            <label className="block text-sm font-medium text-text-body mb-2">
-              Tattoo-Beschreibung *
-            </label>
-            <textarea
-              {...register('beschreibung', { required: 'Beschreibung ist erforderlich' })}
-              rows={4}
-              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none resize-none"
-              placeholder="Beschreibe deine Tattoo-Idee..."
-            />
-            {errors.beschreibung && (
-              <p className="text-red-400 text-sm mt-1">{errors.beschreibung.message}</p>
-            )}
+          {/* Phone and Email */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-text-body mb-2">
+                Telefon *
+              </label>
+              <input
+                type="tel"
+                {...register('telefon', { required: 'Telefonnummer ist erforderlich' })}
+                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+              />
+              {errors.telefon && (
+                <p className="text-red-400 text-sm mt-1">{errors.telefon.message}</p>
+              )}
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-text-body mb-2">
+                E-Mail *
+              </label>
+              <input
+                type="email"
+                {...register('email', { 
+                  required: 'E-Mail ist erforderlich',
+                  pattern: {
+                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                    message: 'Ungültige E-Mail-Adresse'
+                  }
+                })}
+                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+              />
+              {errors.email && (
+                <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>
+              )}
+            </div>
           </div>
           
-          {/* Body Part */}
+          {/* Appointment Time */}
           <div>
             <label className="block text-sm font-medium text-text-body mb-2">
-              Gewünschte Körperstelle *
+              Gewünschte Uhrzeit *
             </label>
             <select
-              {...register('koerperstelle', { required: 'Körperstelle ist erforderlich' })}
+              {...register('selectedTime', { required: 'Uhrzeit ist erforderlich' })}
               className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
             >
               <option value="">Bitte wählen...</option>
-              <option value="arm">Arm</option>
-              <option value="bein">Bein</option>
-              <option value="ruecken">Rücken</option>
-              <option value="brust">Brust</option>
-              <option value="schulter">Schulter</option>
-              <option value="nacken">Nacken</option>
-              <option value="hand">Hand</option>
-              <option value="fuss">Fuß</option>
-              <option value="andere">Andere</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
             </select>
-            {errors.koerperstelle && (
-              <p className="text-red-400 text-sm mt-1">{errors.koerperstelle.message}</p>
+            {errors.selectedTime && (
+              <p className="text-red-400 text-sm mt-1">{errors.selectedTime.message}</p>
             )}
           </div>
           
-          {/* Tattoo Style (Optional) */}
+          {/* Tattoo Style (Required) */}
           <div>
             <label className="block text-sm font-medium text-text-body mb-2">
-              Tattoo-Stil (optional)
+              Tattoo-Stil *
             </label>
             <input
               type="text"
-              {...register('tattooStil')}
+              {...register('tattooStil', { required: 'Tattoo-Stil ist erforderlich' })}
               className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
               placeholder="z.B. Realistisch, Traditional, Watercolor..."
             />
+            {errors.tattooStil && (
+              <p className="text-red-400 text-sm mt-1">{errors.tattooStil.message}</p>
+            )}
           </div>
           
-          {/* Size */}
+          {/* Color */}
           <div>
             <label className="block text-sm font-medium text-text-body mb-2">
-              Ungefähre Größe *
+              Farbe *
             </label>
             <div className="space-y-2">
               <label className="flex items-center">
                 <input
                   type="radio"
-                  value="klein"
-                  {...register('groesse', { required: 'Größe ist erforderlich' })}
+                  value="true"
+                  {...register('color', { required: 'Bitte wähle eine Option' })}
                   className="mr-2 text-accent-purple"
                 />
-                <span>Klein (bis 5cm)</span>
+                <span>Farbig</span>
               </label>
               <label className="flex items-center">
                 <input
                   type="radio"
-                  value="mittel"
-                  {...register('groesse', { required: 'Größe ist erforderlich' })}
+                  value="false"
+                  {...register('color', { required: 'Bitte wähle eine Option' })}
                   className="mr-2 text-accent-purple"
                 />
-                <span>Mittel (5-15cm)</span>
-              </label>
-              <label className="flex items-center">
-                <input
-                  type="radio"
-                  value="gross"
-                  {...register('groesse', { required: 'Größe ist erforderlich' })}
-                  className="mr-2 text-accent-purple"
-                />
-                <span>Groß (über 15cm)</span>
+                <span>Schwarz-Weiß</span>
               </label>
             </div>
-            {errors.groesse && (
-              <p className="text-red-400 text-sm mt-1">{errors.groesse.message}</p>
+            {errors.color && (
+              <p className="text-red-400 text-sm mt-1">{errors.color.message}</p>
             )}
           </div>
           
-          {/* File Upload */}
+          {/* Tattoo Duration */}
           <div>
             <label className="block text-sm font-medium text-text-body mb-2">
-              Referenzbild hochladen
+              Geschätzte Dauer *
             </label>
-            <div className="relative">
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="hidden"
-                id="file-upload"
-              />
-              <label
-                htmlFor="file-upload"
-                className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light hover:border-accent-purple cursor-pointer transition-colors"
-              >
-                <Upload size={20} />
-                {uploadedFile ? uploadedFile.name : 'Datei auswählen'}
-              </label>
-            </div>
+            <select
+              {...register('duration', { required: 'Dauer ist erforderlich' })}
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+            >
+              <option value="">Bitte wählen...</option>
+              <option value="1">1 Stunde</option>
+              <option value="1.5">1,5 Stunden</option>
+              <option value="2">2 Stunden</option>
+              <option value="2.5">2,5 Stunden</option>
+              <option value="3">3 Stunden</option>
+              <option value="3.5">3,5 Stunden</option>
+              <option value="4">4 Stunden</option>
+              <option value="5">5 Stunden</option>
+              <option value="6">6+ Stunden</option>
+            </select>
+            {errors.duration && (
+              <p className="text-red-400 text-sm mt-1">{errors.duration.message}</p>
+            )}
           </div>
           
           {/* Submit Status Messages */}

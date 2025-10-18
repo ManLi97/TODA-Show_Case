@@ -53,7 +53,28 @@ git push origin ( name of your working branch )
 
 ----------------------
 
-## Dev Git Workflow - New working Branch & Merging
+## **Git NEW BRANCH Workflow**
+
+# 2. Create and switch to new working branch
+```bash
+git switch -c feature/your-branch-name
+
+# 3. Make your changes to the code
+# (edit files, add features, etc.)
+
+# 4. Add all changes to staging
+git add -A
+
+# 5. Commit your changes
+git commit -m "Describe your changes here"
+
+# 6. Push the new branch to GitHub
+git push -u origin feature/your-branch-name
+```
+
+----------------------
+
+## **Git MERGE Workflow**
 
 ```bash
 git add -A
@@ -71,7 +92,7 @@ git pull origin main
 ```
 
 ```bash
-git merge change/color-scheme
+git merge --no-ff change/color-scheme
 ```
 
 **FINAL COMMAND**
