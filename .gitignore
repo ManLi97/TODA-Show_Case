@@ -23,7 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment variables
+# Environment variables & Secret Files
 .env
 .env.local
+.env.example
 .env.production
+.cursurrules.md
