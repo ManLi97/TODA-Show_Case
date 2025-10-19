@@ -245,7 +245,6 @@ const CalculatorModal = ({ isOpen, onClose }) => {
         color: selectedColor,
         description: data.description,
         hasExistingTattoo: data.hasExistingTattoo,
-        availability: data.availability || '',
         bodyImage1,
         bodyImage2,
         inspirationImage1,
@@ -896,19 +895,6 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                 )}
               </div>
 
-              {/* Zeitliche Verfügbarkeit */}
-              <div>
-                <label className="block text-sm font-medium text-text-body mb-2">
-                  Zeitliche Verfügbarkeit (optional)
-                </label>
-                <textarea
-                  {...register('availability')}
-                  rows={3}
-                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none resize-none transition-colors"
-                  placeholder="z.B.: Wochentags ab 15 Uhr"
-                />
-              </div>
-
               {/* Submit Button */}
               <button
                 type="submit"
@@ -964,6 +950,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
       {/* Drawing Canvas Overlay */}
       {showDrawingCanvas && bodyImagePreviews[currentDrawingIndex] && (
         <DrawingCanvas
+          key={currentDrawingIndex}
           imageUrl={bodyImagePreviews[currentDrawingIndex]}
           imageIndex={currentDrawingIndex}
           totalImages={2}

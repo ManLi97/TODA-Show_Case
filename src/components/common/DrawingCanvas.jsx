@@ -9,51 +9,84 @@ const DrawingCanvas = ({ imageUrl, imageIndex, totalImages, onComplete, onClose 
   const [isDrawn, setIsDrawn] = useState(false)
 
   useEffect(() => {
-    if (!canvasRef.current || !imageUrl) return
+    if (!canvasRef.current || !imageUrl || !canvasContainerRef.current) return
 
-    // Initialize fabric canvas
-    const canvas = new Canvas(canvasRef.current, {
-      isDrawingMode: true,
-      width: window.innerWidth,
-      height: window.innerHeight
-    })
+    let canvas = null
+    let isMounted = true
 
-    // Configure drawing brush
-    canvas.freeDrawingBrush = new PencilBrush(canvas)
-    canvas.freeDrawingBrush.width = 5
-    canvas.freeDrawingBrush.color = '#8b5cf6' // accent-purple
+    // Dispose any existing canvas on the element before creating a new one
+    if (fabricCanvas) {
+      fabricCanvas.dispose()
+      setFabricCanvas(null)
+    }
 
-    // Load the image
+    // Load the image first to get its dimensions
     FabricImage.fromURL(imageUrl, { crossOrigin: 'anonymous' }).then((img) => {
-      const canvasWidth = canvas.width
-      const canvasHeight = canvas.height
+      if (!isMounted || !canvasContainerRef.current) return
+
+      const container = canvasContainerRef.current
+      const containerWidth = container.offsetWidth
+      const containerHeight = container.offsetHeight
       
-      // Calculate scaling to fit image within canvas
+      // Calculate optimal canvas size based on image aspect ratio
+      const imageAspectRatio = img.width / img.height
+      const containerAspectRatio = containerWidth / containerHeight
+      
+      let canvasWidth, canvasHeight
+      
+      if (imageAspectRatio > containerAspectRatio) {
+        // Image is wider (landscape) - fit to container width
+        canvasWidth = containerWidth * 0.96
+        canvasHeight = canvasWidth / imageAspectRatio
+      } else {
+        // Image is taller (portrait) - fit to container height
+        canvasHeight = containerHeight * 0.96
+        canvasWidth = canvasHeight * imageAspectRatio
+      }
+      
+      // Initialize fabric canvas with calculated dimensions
+      canvas = new Canvas(canvasRef.current, {
+        isDrawingMode: true,
+        width: canvasWidth,
+        height: canvasHeight
+      })
+      
+      // Configure drawing brush
+      canvas.freeDrawingBrush = new PencilBrush(canvas)
+      canvas.freeDrawingBrush.width = 5
+      canvas.freeDrawingBrush.color = '#8b5cf6' // accent-purple
+      
+      // Scale image to fit canvas perfectly
       const scaleX = canvasWidth / img.width
       const scaleY = canvasHeight / img.height
-      const scale = Math.min(scaleX, scaleY) * 0.9 // 90% to leave some margin
-
+      const scale = Math.min(scaleX, scaleY)
+      
       img.scale(scale)
       img.left = (canvasWidth - img.width * scale) / 2
       img.top = (canvasHeight - img.height * scale) / 2
       img.selectable = false
       img.evented = false
-
+      
       canvas.add(img)
-      canvas.sendToBack(img)
+      canvas.sendObjectToBack(img)
       canvas.renderAll()
+      
+      // Track when user starts drawing
+      canvas.on('path:created', () => {
+        setIsDrawn(true)
+      })
+      
+      if (isMounted) {
+        setFabricCanvas(canvas)
+      }
     })
 
-    // Track when user starts drawing
-    canvas.on('path:created', () => {
-      setIsDrawn(true)
-    })
-
-    setFabricCanvas(canvas)
-
-    // Cleanup
+    // Cleanup function - properly returned from useEffect
     return () => {
-      canvas.dispose()
+      isMounted = false
+      if (canvas) {
+        canvas.dispose()
+      }
     }
   }, [imageUrl])
 
@@ -83,7 +116,7 @@ const DrawingCanvas = ({ imageUrl, imageIndex, totalImages, onComplete, onClose 
   }
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black flex flex-col">
+    <div className="fixed inset-0 z-[100] bg-gray-950 flex flex-col">
       {/* Header */}
       <div className="bg-bg-secondary border-b border-divider-light p-4">
         <div className="flex items-center justify-between max-w-4xl mx-auto">
@@ -108,7 +141,7 @@ const DrawingCanvas = ({ imageUrl, imageIndex, totalImages, onComplete, onClose 
       {/* Canvas Container */}
       <div 
         ref={canvasContainerRef}
-        className="flex-1 relative overflow-hidden"
+        className="flex-1 relative overflow-hidden flex items-center justify-center"
         style={{ touchAction: 'none' }}
       >
         <canvas ref={canvasRef} />
