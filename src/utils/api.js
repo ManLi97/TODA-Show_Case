@@ -1,21 +1,4 @@
-import axios from 'axios'
 import { supabase } from './supabaseClient'
-
-// Webhook configuration
-const WEBHOOK_URL = import.meta.env.VITE_WEBHOOK_URL || 'https://hook.eu2.make.com/0wvie4o52e26wj2bh0smoodu2bsy2gg6'
-
-/**
- * Submit booking to webhook
- */
-export const submitBooking = async (bookingData) => {
-  try {
-    const response = await axios.post(WEBHOOK_URL, bookingData)
-    return { success: true, data: response.data }
-  } catch (error) {
-    console.error('Booking submission error:', error)
-    return { success: false, error: error.message }
-  }
-}
 
 /**
  * Fetch booked appointments from Supabase

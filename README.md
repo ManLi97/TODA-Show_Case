@@ -52,7 +52,6 @@ netlify deploy --prod --dir=dist
 
 Create a `.env` file in the root directory:
 ```env
-VITE_WEBHOOK_URL=https://hook.eu2.make.com/0wvie4o52e26wj2bh0smoodu2bsy2gg6
 VITE_SUPABASE_PROJECT_URL=https://rcphvsfugahdxofdnrcb.supabase.co
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key_here
 ```
@@ -86,7 +85,6 @@ src/
 - **Age Verification:** 18+ check for tattoo bookings
 - **Responsive Design:** Mobile-first approach
 - **German Language:** All content in German
-- **Webhook Integration:** Forms submit to make.com webhook
 - **Supabase Integration:** Full database integration for appointments
 
 ## 📝 Next Steps
@@ -106,7 +104,6 @@ src/
 - **React Router** - Navigation
 - **React Hook Form** - Form handling
 - **Supabase** - Database and real-time backend
-- **Axios** - HTTP client
 - **date-fns** - Date utilities
 - **Lucide React** - Icons
 
