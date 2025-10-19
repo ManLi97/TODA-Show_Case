@@ -32,4 +32,19 @@
   .card {
     @apply bg-bg-secondary rounded-2xl p-8 md:p-10 shadow-xl;
   }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
 }
