@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { X, ArrowLeft, Check, AlertCircle, Upload, Trash2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { uploadImage } from '../../utils/api'
+import { supabase } from '../../lib/supabaseClient'
+import { uploadRequestImages } from '../../utils/imageStorage'
 import DrawingCanvas from '../common/DrawingCanvas'
 
 // Style options - 4 tattoo styles
@@ -234,35 +236,56 @@ const CalculatorModal = ({ isOpen, onClose }) => {
       const inspirationImage2 = inspirationImages[1] ? await uploadImage(inspirationImages[1]) : ''
       const inspirationImage3 = inspirationImages[2] ? await uploadImage(inspirationImages[2]) : ''
 
-      // Prepare lead data (NO PRICE CALCULATION)
-      const leadData = {
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        bodyPart: selectedZones.join(', '),
-        selectedZones: selectedZones,
-        style: selectedStyle,
-        color: selectedColor,
-        description: data.description,
-        hasExistingTattoo: data.hasExistingTattoo,
+      // Upload all images to Supabase Storage
+      console.log('Uploading images to Supabase Storage...')
+      const uploadedUrls = await uploadRequestImages({
         bodyImage1,
         bodyImage2,
         inspirationImage1,
         inspirationImage2,
-        inspirationImage3,
-        timestamp: new Date().toISOString(),
-        source: 'price_calculator'
+        inspirationImage3
+      })
+      console.log('Images uploaded successfully:', uploadedUrls)
+
+      // Prepare data for database
+      const requestData = {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        has_existing_tattoo: data.hasExistingTattoo === 'yes',
+        body_part: selectedZones.join(', '),
+        selected_zones: selectedZones,
+        style: selectedStyle,
+        color: selectedColor,
+        description: data.description,
+        body_image_1: uploadedUrls.body_image_1,
+        body_image_2: uploadedUrls.body_image_2,
+        inspiration_image_1: uploadedUrls.inspiration_image_1,
+        inspiration_image_2: uploadedUrls.inspiration_image_2,
+        inspiration_image_3: uploadedUrls.inspiration_image_3,
+        source: 'price_calculator',
+        submitted_at: new Date().toISOString()
       }
 
-      // TODO: Send to Airtable Leads table when it exists
-      console.log('Calculator lead data to be saved:', leadData)
+      // Insert into Supabase database
+      console.log('Inserting data into Supabase database...')
+      const { data: insertedData, error: insertError } = await supabase
+        .from('price_requests')
+        .insert([requestData])
+        .select()
 
+      if (insertError) {
+        console.error('Database insertion error:', insertError)
+        throw new Error(`Database error: ${insertError.message}`)
+      }
+
+      console.log('Successfully saved to database:', insertedData)
       setSubmitStatus('success')
       setStep(7) // Go to success screen
     } catch (error) {
       console.error('Submission error:', error)
       setSubmitStatus('error')
-      displayToast('error', 'Ein Fehler ist aufgetreten. Bitte versuche es erneut.')
+      displayToast('error', 'Es gab einen Fehler beim Speichern deiner Anfrage. Bitte versuche es erneut oder kontaktiere uns direkt.')
     } finally {
       setIsSubmitting(false)
     }

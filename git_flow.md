@@ -13,7 +13,7 @@ feature/* (working branches)
 **Rules:**
 - ✅ `main` = Production (only merge from source-of-truth)
 - ✅ `source-of-truth` = Staging (only Tomek merges here)
-- ✅ `feature/*` = Working branches (both can create and work on)
+- ✅ `feature/fix/*` = Working branches (both can create and work on)
 
 ---
 
@@ -32,7 +32,7 @@ git pull origin source-of-truth
 # Create and switch to new feature branch
 git switch -c feature/your-feature-name
 ```
-💡 Use descriptive names: `feature/add-gallery`, `feature/fix-modal-bug`
+💡 Use descriptive names: `feature/add-gallery`, `fix/modal-bug`
 
 ### 2️⃣ Working on Your Feature
 
