@@ -52,10 +52,8 @@ netlify deploy --prod --dir=dist
 
 Create a `.env` file in the root directory:
 ```env
-VITE_WEBHOOK_URL=https://hook.eu2.make.com/0wvie4o52e26wj2bh0smoodu2bsy2gg6
-VITE_AIRTABLE_API_KEY=your_api_key_here
-VITE_AIRTABLE_BASE_ID=your_base_id_here
-VITE_AIRTABLE_TABLE_NAME=Appointments
+VITE_SUPABASE_PROJECT_URL=https://rcphvsfugahdxofdnrcb.supabase.co
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key_here
 ```
 
 **Important:** Add these same environment variables in Netlify:
@@ -82,20 +80,21 @@ src/
 
 - **Dark Theme:** Professional dark design with gold accents
 - **Card-Based Layout:** All sections in rounded card containers
-- **Booking System:** Interactive calendar with appointment form
+- **Booking System:** Interactive calendar with appointment form (Supabase integrated)
+- **Real-time Calendar:** Shows booked dates automatically
+- **Age Verification:** 18+ check for tattoo bookings
 - **Responsive Design:** Mobile-first approach
 - **German Language:** All content in German
-- **Webhook Integration:** Forms submit to make.com webhook
-- **AirTable Ready:** Prepared for AirTable integration
+- **Supabase Integration:** Full database integration for appointments
 
 ## 📝 Next Steps
 
 1. **Add real content:** Replace placeholder text and images
-2. **Configure AirTable:** Add API credentials for calendar integration
-3. **Set up domain:** Configure dana-ink.com in Netlify
-4. **SSL Certificate:** Netlify provides free SSL
-5. **Add Instagram feed:** Integrate real Instagram API
-6. **Price calculator:** Develop and integrate pricing tool
+2. **Set up domain:** Configure dana-ink.com in Netlify
+3. **SSL Certificate:** Netlify provides free SSL
+4. **Add Instagram feed:** Integrate real Instagram API
+5. **Price calculator:** Develop and integrate pricing tool
+6. **Review RLS policies:** Implement proper Supabase security policies for production
 
 ## 🛠️ Tech Stack
 
@@ -104,7 +103,7 @@ src/
 - **Tailwind CSS** - Styling
 - **React Router** - Navigation
 - **React Hook Form** - Form handling
-- **Axios** - HTTP client
+- **Supabase** - Database and real-time backend
 - **date-fns** - Date utilities
 - **Lucide React** - Icons
 

@@ -15,11 +15,36 @@ feature/* (working branches)
 - ✅ `source-of-truth` = Staging (only Tomek merges here)
 - ✅ `feature/fix/*` = Working branches (both can create and work on)
 
+<<<<<<< HEAD
+## **Git NEW BRANCH Workflow**
+
+# 2. Create and switch to new working branch
+```bash
+git switch -c feature/your-branch-name
+
+# 3. Make your changes to the code
+# (edit files, add features, etc.)
+
+# 4. Add all changes to staging
+git add -A
+
+# 5. Commit your changes
+git commit -m "Describe your changes here"
+
+# 6. Push the new branch to GitHub
+git push -u origin feature/your-branch-name
+```
+
+----------------------
+
+## **Git MERGE Workflow**
+=======
 ---
 
 ## 👨‍💻 Tomek's Workflow (Integration Manager)
 
 ### 1️⃣ Starting New Work
+>>>>>>> source-of-truth
 
 ```bash
 # Switch to source-of-truth and get latest changes
@@ -147,8 +172,12 @@ git pull origin main
 ```
 
 ```bash
+<<<<<<< HEAD
+git merge --no-ff change/color-scheme
+=======
 # Merge source-of-truth into main
 git merge --no-ff source-of-truth -m "release: description of what's going live"
+>>>>>>> source-of-truth
 ```
 
 ```bash

@@ -3,20 +3,21 @@ import Card from '../components/common/Card'
 import Calendar from '../components/booking/Calendar'
 import BookingModal from '../components/booking/BookingModal'
 import { CalendarDays, Clock, Info } from 'lucide-react'
+import { fetchBookedDates } from '../utils/api'
 
 const BookingPage = () => {
   const [selectedDate, setSelectedDate] = useState(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [bookedDates, setBookedDates] = useState([])
   
-  // TODO: Fetch booked dates from AirTable
+  // Fetch booked dates from Supabase
+  const loadBookedDates = async () => {
+    const dates = await fetchBookedDates()
+    setBookedDates(dates)
+  }
+  
   useEffect(() => {
-    // Placeholder booked dates for demonstration
-    setBookedDates([
-      '2024-12-25',
-      '2024-12-26',
-      '2024-12-31',
-    ])
+    loadBookedDates()
   }, [])
   
   const handleDateSelect = (date) => {
@@ -115,6 +116,7 @@ const BookingPage = () => {
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         selectedDate={selectedDate}
+        onBookingSuccess={loadBookedDates}
       />
     </div>
   )
