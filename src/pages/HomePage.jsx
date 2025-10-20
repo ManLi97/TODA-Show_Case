@@ -2,6 +2,7 @@ import HeroSection from '../components/home/HeroSection'
 import AboutSection from '../components/home/AboutSection'
 import GallerySection from '../components/home/GallerySection'
 import InstagramSection from '../components/home/InstagramSection'
+import WannaDosSection from '../components/home/WannaDosSection'
 import PartnersSection from '../components/home/PartnersSection'
 import TestimonialsSection from '../components/home/TestimonialsSection'
 import PriceCalculatorSection from '../components/home/PriceCalculatorSection'
@@ -13,6 +14,7 @@ const HomePage = () => {
       <AboutSection />
       <GallerySection />
       <InstagramSection />
+      <WannaDosSection />
       <PartnersSection />
       <TestimonialsSection />
       <PriceCalculatorSection />
