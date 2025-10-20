@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { X, ArrowLeft, Check, AlertCircle, Upload, Sparkles, Image as ImageIcon, Trash2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
+import { supabase } from '../../lib/supabaseClient'
+import { uploadRequestImages } from '../../utils/imageStorage'
 import DrawingCanvas from '../common/DrawingCanvas'
 
 const BUDGET_OPTIONS = [
@@ -46,7 +48,7 @@ const WANNADOOS = {
 }
 
 const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
-  const [step, setStep] = useState(1) // 1-6: budget, decision, wannadoo, details, body+color, contact
+  const [step, setStep] = useState(1) // 1-7: budget, decision, wannadoo, details, body+color, contact, success
   const [selectedBudget, setSelectedBudget] = useState(null)
   const [selectedWannadoo, setSelectedWannadoo] = useState(null)
   const [selectedColor, setSelectedColor] = useState(null)
@@ -203,44 +205,49 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
     setSubmitStatus(null)
 
     try {
+      // Upload all images to Supabase Storage
       // markedImages and referenceImagePreviews are already base64 strings
-      const bodyImage1 = markedImages[0]
-      const bodyImage2 = markedImages[1]
-      
-      const referenceImage1 = referenceImagePreviews[0] || ''
-      const referenceImage2 = referenceImagePreviews[1] || ''
+      console.log('Uploading images to Supabase Storage...')
+      const uploadedUrls = await uploadRequestImages({
+        bodyImage1: markedImages[0],
+        bodyImage2: markedImages[1],
+        inspirationImage1: referenceImagePreviews[0] || '',
+        inspirationImage2: referenceImagePreviews[1] || '',
+        inspirationImage3: ''  // Budget modal only has 2 reference images
+      })
+      console.log('Images uploaded successfully:', uploadedUrls)
 
-      // Prepare lead data
-      const leadData = {
+      // Prepare data for database with Storage URLs (not base64)
+      const requestData = {
         name: data.name,
         email: data.email,
         phone: data.phone,
         budget: `${selectedBudget}€`,
-        pathType,
+        path_type: pathType,
         color: selectedColor,
         wannadoo: selectedWannadoo?.name || null,
-        customDescription: data.customDescription || null,
-        modificationRequest: data.modificationRequest || null,
-        bodyImage1,
-        bodyImage2,
-        referenceImage1,
-        referenceImage2,
-        timestamp: new Date().toISOString(),
-        source: 'budget_calculator'
+        custom_description: data.customDescription || null,
+        modification_request: data.modificationRequest || null,
+        body_image_1: uploadedUrls.body_image_1,
+        body_image_2: uploadedUrls.body_image_2,
+        reference_image_1: uploadedUrls.inspiration_image_1,
+        reference_image_2: uploadedUrls.inspiration_image_2,
+        source: 'budget_calculator',
+        submitted_at: new Date().toISOString()
       }
 
-      // TODO: Send to database when table is created
-      console.log('Budget lead data to be saved:', leadData)
+      // TODO: Insert into budget_requests table when created (Phase 5)
+      console.log('Budget request data ready for database:', requestData)
+      
+      // For now, just log success - table doesn't exist yet
+      // When table is created, add: await supabase.from('budget_requests').insert([requestData]).select()
 
       setSubmitStatus('success')
-      displayToast('success', 'Anfrage erfolgreich gesendet! Du erhältst in Kürze eine Antwort.')
-      setTimeout(() => {
-        handleClose()
-      }, 2500)
+      setStep(7)  // Go to success screen instead of toast
     } catch (error) {
       console.error('Submission error:', error)
       setSubmitStatus('error')
-      displayToast('error', 'Ein Fehler ist aufgetreten. Bitte versuche es erneut.')
+      displayToast('error', 'Es gab einen Fehler beim Speichern deiner Anfrage. Bitte versuche es erneut oder kontaktiere uns direkt.')
     } finally {
       setIsSubmitting(false)
     }
@@ -296,8 +303,8 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
     setShowDrawingCanvas(true)
   }
 
-  const totalSteps = 6  // Both paths end at step 6
-  const progressPercentage = (step / totalSteps) * 100
+  const totalSteps = 6  // Progress bar shows 6 steps (success screen doesn't count)
+  const progressPercentage = step <= 6 ? (step / totalSteps) * 100 : 100
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
@@ -322,7 +329,7 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
         <div className="sticky top-0 bg-bg-secondary border-b border-divider-light p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
-              {step > 1 && (
+              {step > 1 && step < 7 && (
                 <button
                   onClick={handleBack}
                   className="p-2 rounded-lg hover:bg-bg-primary transition-colors"
@@ -341,13 +348,17 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
           </div>
           
           {/* Progress Bar */}
-          <div className="w-full bg-bg-primary rounded-full h-2">
-            <div
-              className="bg-accent-purple h-2 rounded-full transition-all duration-300"
-              style={{ width: `${progressPercentage}%` }}
-            />
-          </div>
-          <p className="text-sm text-gray-400 mt-2">Schritt {step} von {totalSteps}</p>
+          {step < 7 && (
+            <>
+              <div className="w-full bg-bg-primary rounded-full h-2">
+                <div
+                  className="bg-accent-purple h-2 rounded-full transition-all duration-300"
+                  style={{ width: `${progressPercentage}%` }}
+                />
+              </div>
+              <p className="text-sm text-gray-400 mt-2">Schritt {step} von {totalSteps}</p>
+            </>
+          )}
         </div>
 
         {/* Step Content */}
@@ -798,6 +809,41 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
                 {isSubmitting ? 'Wird gesendet...' : 'Anfrage absenden'}
               </button>
             </form>
+          )}
+
+          {/* Step 7: Success Screen */}
+          {step === 7 && (
+            <div className="text-center py-8">
+              <div className="mb-8">
+                <div className="w-20 h-20 mx-auto mb-4 bg-green-500/20 rounded-full flex items-center justify-center">
+                  <Check size={40} className="text-green-500" />
+                </div>
+                <h3 className="text-2xl font-bold text-accent-purple mb-4">
+                  Anfrage erfolgreich versendet!
+                </h3>
+              </div>
+
+              {/* Info Box */}
+              <div className="mb-8">
+                <div className="bg-bg-primary rounded-lg p-6 border border-divider-light">
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl">📧</span>
+                    <div className="text-left flex-1">
+                      <p className="text-text-body font-medium">
+                        Dana meldet sich innerhalb von 12 Stunden mit einem exakten Preis.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                onClick={handleClose}
+                className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+              >
+                Modal schließen
+              </button>
+            </div>
           )}
         </div>
       </div>
