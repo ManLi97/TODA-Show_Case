@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import BookingPage from './pages/BookingPage'
 import GalleryPage from './pages/GalleryPage'
+import WannaDosPage from './pages/WannaDosPage'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 
@@ -14,6 +15,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/galerie" element={<GalleryPage />} />
+            <Route path="/wannados" element={<WannaDosPage />} />
             <Route path="/termin-buchen" element={<BookingPage />} />
           </Routes>
         </main>

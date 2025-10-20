@@ -53,7 +53,7 @@ const WannaDosSection = () => {
         </div>
         
         <div className="text-center">
-          <Button to="#" variant="secondary">
+          <Button to="/wannados" variant="secondary">
             Alle Wanna Dos ansehen
           </Button>
         </div>
