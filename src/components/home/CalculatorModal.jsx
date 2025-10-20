@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { X, ArrowLeft, Check, AlertCircle, Upload, Trash2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import { uploadImage } from '../../utils/api'
 import { supabase } from '../../lib/supabaseClient'
 import { uploadRequestImages } from '../../utils/imageStorage'
 import DrawingCanvas from '../common/DrawingCanvas'
@@ -228,22 +227,15 @@ const CalculatorModal = ({ isOpen, onClose }) => {
     setSubmitStatus(null)
 
     try {
-      // Convert images to base64 (use marked images with drawings)
-      const bodyImage1 = await uploadImage(markedImages[0])
-      const bodyImage2 = await uploadImage(markedImages[1])
-      
-      const inspirationImage1 = inspirationImages[0] ? await uploadImage(inspirationImages[0]) : ''
-      const inspirationImage2 = inspirationImages[1] ? await uploadImage(inspirationImages[1]) : ''
-      const inspirationImage3 = inspirationImages[2] ? await uploadImage(inspirationImages[2]) : ''
-
       // Upload all images to Supabase Storage
+      // markedImages and inspirationImagePreviews are already base64 strings
       console.log('Uploading images to Supabase Storage...')
       const uploadedUrls = await uploadRequestImages({
-        bodyImage1,
-        bodyImage2,
-        inspirationImage1,
-        inspirationImage2,
-        inspirationImage3
+        bodyImage1: markedImages[0],
+        bodyImage2: markedImages[1],
+        inspirationImage1: inspirationImagePreviews[0] || '',
+        inspirationImage2: inspirationImagePreviews[1] || '',
+        inspirationImage3: inspirationImagePreviews[2] || ''
       })
       console.log('Images uploaded successfully:', uploadedUrls)
 
