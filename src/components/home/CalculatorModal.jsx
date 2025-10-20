@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { X, ArrowLeft, Check, AlertCircle, Upload, Trash2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import { uploadImage } from '../../utils/api'
+import { supabase } from '../../lib/supabaseClient'
+import { uploadRequestImages } from '../../utils/imageStorage'
+import DrawingCanvas from '../common/DrawingCanvas'
 
 // Style options - 4 tattoo styles
 const STYLE_OPTIONS = [
@@ -24,6 +26,9 @@ const CalculatorModal = ({ isOpen, onClose }) => {
   const [selectedColor, setSelectedColor] = useState(null)
   const [bodyImages, setBodyImages] = useState([null, null])
   const [bodyImagePreviews, setBodyImagePreviews] = useState([null, null])
+  const [markedImages, setMarkedImages] = useState([null, null]) // Marked images with drawings
+  const [showDrawingCanvas, setShowDrawingCanvas] = useState(false)
+  const [currentDrawingIndex, setCurrentDrawingIndex] = useState(0)
   const [hasReferenceImages, setHasReferenceImages] = useState(null)
   const [inspirationImages, setInspirationImages] = useState([null, null, null])
   const [inspirationImagePreviews, setInspirationImagePreviews] = useState([null, null, null])
@@ -94,7 +99,29 @@ const CalculatorModal = ({ isOpen, onClose }) => {
       return
     }
     setImageError('')
-    setStep(3)
+    // Open drawing canvas for first image
+    setCurrentDrawingIndex(0)
+    setShowDrawingCanvas(true)
+  }
+
+  const handleDrawingComplete = (markedImageData, imageIndex) => {
+    // Save the marked image
+    const newMarkedImages = [...markedImages]
+    newMarkedImages[imageIndex] = markedImageData
+    setMarkedImages(newMarkedImages)
+
+    // If this was the first image, show the second
+    if (imageIndex === 0) {
+      setCurrentDrawingIndex(1)
+    } else {
+      // Both images marked, proceed to next step
+      setShowDrawingCanvas(false)
+      setStep(3)
+    }
+  }
+
+  const handleDrawingCanvasClose = () => {
+    setShowDrawingCanvas(false)
   }
 
   const handleContinueFromStep3 = () => {
@@ -200,44 +227,57 @@ const CalculatorModal = ({ isOpen, onClose }) => {
     setSubmitStatus(null)
 
     try {
-      // Convert images to base64
-      const bodyImage1 = await uploadImage(bodyImages[0])
-      const bodyImage2 = await uploadImage(bodyImages[1])
-      
-      const inspirationImage1 = inspirationImages[0] ? await uploadImage(inspirationImages[0]) : ''
-      const inspirationImage2 = inspirationImages[1] ? await uploadImage(inspirationImages[1]) : ''
-      const inspirationImage3 = inspirationImages[2] ? await uploadImage(inspirationImages[2]) : ''
+      // Upload all images to Supabase Storage
+      // markedImages and inspirationImagePreviews are already base64 strings
+      console.log('Uploading images to Supabase Storage...')
+      const uploadedUrls = await uploadRequestImages({
+        bodyImage1: markedImages[0],
+        bodyImage2: markedImages[1],
+        inspirationImage1: inspirationImagePreviews[0] || '',
+        inspirationImage2: inspirationImagePreviews[1] || '',
+        inspirationImage3: inspirationImagePreviews[2] || ''
+      })
+      console.log('Images uploaded successfully:', uploadedUrls)
 
-      // Prepare lead data (NO PRICE CALCULATION)
-      const leadData = {
+      // Prepare data for database
+      const requestData = {
         name: data.name,
         email: data.email,
         phone: data.phone,
-        bodyPart: selectedZones.join(', '),
-        selectedZones: selectedZones,
+        has_existing_tattoo: data.hasExistingTattoo === 'yes',
+        body_part: selectedZones.join(', '),
+        selected_zones: selectedZones,
         style: selectedStyle,
         color: selectedColor,
         description: data.description,
-        hasExistingTattoo: data.hasExistingTattoo,
-        availability: data.availability || '',
-        bodyImage1,
-        bodyImage2,
-        inspirationImage1,
-        inspirationImage2,
-        inspirationImage3,
-        timestamp: new Date().toISOString(),
-        source: 'price_calculator'
+        body_image_1: uploadedUrls.body_image_1,
+        body_image_2: uploadedUrls.body_image_2,
+        inspiration_image_1: uploadedUrls.inspiration_image_1,
+        inspiration_image_2: uploadedUrls.inspiration_image_2,
+        inspiration_image_3: uploadedUrls.inspiration_image_3,
+        source: 'price_calculator',
+        submitted_at: new Date().toISOString()
       }
 
-      // TODO: Send to Airtable Leads table when it exists
-      console.log('Calculator lead data to be saved:', leadData)
+      // Insert into Supabase database
+      console.log('Inserting data into Supabase database...')
+      const { data: insertedData, error: insertError } = await supabase
+        .from('price_requests')
+        .insert([requestData])
+        .select()
 
+      if (insertError) {
+        console.error('Database insertion error:', insertError)
+        throw new Error(`Database error: ${insertError.message}`)
+      }
+
+      console.log('Successfully saved to database:', insertedData)
       setSubmitStatus('success')
       setStep(7) // Go to success screen
     } catch (error) {
       console.error('Submission error:', error)
       setSubmitStatus('error')
-      displayToast('error', 'Ein Fehler ist aufgetreten. Bitte versuche es erneut.')
+      displayToast('error', 'Es gab einen Fehler beim Speichern deiner Anfrage. Bitte versuche es erneut oder kontaktiere uns direkt.')
     } finally {
       setIsSubmitting(false)
     }
@@ -250,6 +290,9 @@ const CalculatorModal = ({ isOpen, onClose }) => {
     setSelectedColor(null)
     setBodyImages([null, null])
     setBodyImagePreviews([null, null])
+    setMarkedImages([null, null])
+    setShowDrawingCanvas(false)
+    setCurrentDrawingIndex(0)
     setHasReferenceImages(null)
     setInspirationImages([null, null, null])
     setInspirationImagePreviews([null, null, null])
@@ -867,19 +910,6 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                 )}
               </div>
 
-              {/* Zeitliche Verfügbarkeit */}
-              <div>
-                <label className="block text-sm font-medium text-text-body mb-2">
-                  Zeitliche Verfügbarkeit (optional)
-                </label>
-                <textarea
-                  {...register('availability')}
-                  rows={3}
-                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none resize-none transition-colors"
-                  placeholder="z.B.: Wochentags ab 15 Uhr"
-                />
-              </div>
-
               {/* Submit Button */}
               <button
                 type="submit"
@@ -931,6 +961,18 @@ const CalculatorModal = ({ isOpen, onClose }) => {
           )}
         </div>
       </div>
+
+      {/* Drawing Canvas Overlay */}
+      {showDrawingCanvas && bodyImagePreviews[currentDrawingIndex] && (
+        <DrawingCanvas
+          key={currentDrawingIndex}
+          imageUrl={bodyImagePreviews[currentDrawingIndex]}
+          imageIndex={currentDrawingIndex}
+          totalImages={2}
+          onComplete={handleDrawingComplete}
+          onClose={handleDrawingCanvasClose}
+        />
+      )}
     </div>
   )
 }
