@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { X, ArrowLeft, Check, AlertCircle, Upload, Sparkles, Image as ImageIcon, Trash2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import { uploadImage } from '../../utils/api'
+import DrawingCanvas from '../common/DrawingCanvas'
 
 const BUDGET_OPTIONS = [
   { value: '100', label: '100€', description: 'Kleine Designs' },
@@ -9,6 +9,12 @@ const BUDGET_OPTIONS = [
   { value: '200', label: '200€', description: 'Größere Designs' },
   { value: '250', label: '250€', description: 'Komplexe Designs' },
   { value: '300+', label: 'Über 300€', description: 'Große & detaillierte Tattoos' }
+]
+
+// Color options - Boolean for database
+const COLOR_OPTIONS = [
+  { value: true, label: 'Ja, mit Farbe' },
+  { value: false, label: 'Nein, klassisch in Schwarz' }
 ]
 
 // Placeholder example images - to be replaced with real images
@@ -40,12 +46,16 @@ const WANNADOOS = {
 }
 
 const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
-  const [step, setStep] = useState(1) // 1-5
+  const [step, setStep] = useState(1) // 1-6: budget, decision, wannadoo, details, body+color, contact
   const [selectedBudget, setSelectedBudget] = useState(null)
   const [selectedWannadoo, setSelectedWannadoo] = useState(null)
+  const [selectedColor, setSelectedColor] = useState(null)
   const [pathType, setPathType] = useState(null) // 'wannadoo' | 'custom'
   const [bodyImages, setBodyImages] = useState([null, null])
   const [bodyImagePreviews, setBodyImagePreviews] = useState([null, null])
+  const [markedImages, setMarkedImages] = useState([null, null]) // Marked images with drawings
+  const [showDrawingCanvas, setShowDrawingCanvas] = useState(false)
+  const [currentDrawingIndex, setCurrentDrawingIndex] = useState(0)
   const [referenceImages, setReferenceImages] = useState([null, null])
   const [referenceImagePreviews, setReferenceImagePreviews] = useState([null, null])
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -82,6 +92,7 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
       setSelectedBudget(null)
       setPathType(null)
       setSelectedWannadoo(null)
+      setSelectedColor(null)
     } else if (step === 3) {
       setStep(2)
       setPathType(null)
@@ -90,7 +101,30 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
       setStep(pathType === 'wannadoo' ? 3 : 2)
     } else if (step === 5) {
       setStep(4)
+      setSelectedColor(null)
+    } else if (step === 6) {
+      setStep(5)
     }
+  }
+
+  const handleDrawingComplete = (markedImageData, imageIndex) => {
+    // Save the marked image
+    const newMarkedImages = [...markedImages]
+    newMarkedImages[imageIndex] = markedImageData
+    setMarkedImages(newMarkedImages)
+
+    // If this was the first image, show the second
+    if (imageIndex === 0) {
+      setCurrentDrawingIndex(1)
+    } else {
+      // Both images marked, proceed to contact form (step 6)
+      setShowDrawingCanvas(false)
+      setStep(6)
+    }
+  }
+
+  const handleDrawingCanvasClose = () => {
+    setShowDrawingCanvas(false)
   }
 
   const handlePathSelect = (path) => {
@@ -104,7 +138,7 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
 
   const handleWannadooSelect = (wannadoo) => {
     setSelectedWannadoo(wannadoo)
-    setStep(4)
+    setStep(4) // Go to body images + color step
   }
 
   const handleBodyImageChange = (index, e) => {
@@ -169,21 +203,21 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
     setSubmitStatus(null)
 
     try {
-      // Convert images to base64
-      const bodyImage1 = await uploadImage(bodyImages[0])
-      const bodyImage2 = await uploadImage(bodyImages[1])
+      // markedImages and referenceImagePreviews are already base64 strings
+      const bodyImage1 = markedImages[0]
+      const bodyImage2 = markedImages[1]
       
-      let referenceImage1 = ''
-      let referenceImage2 = ''
-      if (referenceImages[0]) referenceImage1 = await uploadImage(referenceImages[0])
-      if (referenceImages[1]) referenceImage2 = await uploadImage(referenceImages[1])
+      const referenceImage1 = referenceImagePreviews[0] || ''
+      const referenceImage2 = referenceImagePreviews[1] || ''
 
       // Prepare lead data
       const leadData = {
         name: data.name,
         email: data.email,
+        phone: data.phone,
         budget: `${selectedBudget}€`,
         pathType,
+        color: selectedColor,
         wannadoo: selectedWannadoo?.name || null,
         customDescription: data.customDescription || null,
         modificationRequest: data.modificationRequest || null,
@@ -195,8 +229,8 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
         source: 'budget_calculator'
       }
 
-      // TODO: Send to Airtable Leads table when it exists
-      console.log('Lead data to be saved:', leadData)
+      // TODO: Send to database when table is created
+      console.log('Budget lead data to be saved:', leadData)
 
       setSubmitStatus('success')
       displayToast('success', 'Anfrage erfolgreich gesendet! Du erhältst in Kürze eine Antwort.')
@@ -216,9 +250,13 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
     setStep(1)
     setSelectedBudget(null)
     setSelectedWannadoo(null)
+    setSelectedColor(null)
     setPathType(null)
     setBodyImages([null, null])
     setBodyImagePreviews([null, null])
+    setMarkedImages([null, null])
+    setShowDrawingCanvas(false)
+    setCurrentDrawingIndex(0)
     setReferenceImages([null, null])
     setReferenceImagePreviews([null, null])
     setSubmitStatus(null)
@@ -229,17 +267,36 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
     onClose()
   }
 
-  const handleContinueToContact = () => {
-    // Validate images before proceeding to contact step
+  const handleContinueFromStep4 = () => {
+    // Step 4: Validate details (description for custom path)
+    if (pathType === 'custom') {
+      const customDescription = watch('customDescription')
+      if (!customDescription || customDescription.trim() === '') {
+        displayToast('error', 'Bitte beschreibe deine Tattoo-Idee')
+        return
+      }
+    }
+    // Proceed to step 5 (body images + color)
+    setStep(5)
+  }
+
+  const handleContinueFromStep5 = () => {
+    // Step 5: Validate images and color before proceeding to drawing
     if (!bodyImages[0] || !bodyImages[1]) {
       setImageError('Bitte lade 2 Bilder der Körperstelle hoch, um fortzufahren')
       return
     }
+    if (selectedColor === null) {
+      displayToast('error', 'Bitte wähle eine Farboption aus')
+      return
+    }
     setImageError('')
-    setStep(5)
+    // Open drawing canvas for first image
+    setCurrentDrawingIndex(0)
+    setShowDrawingCanvas(true)
   }
 
-  const totalSteps = 5
+  const totalSteps = 6  // Both paths end at step 6
   const progressPercentage = (step / totalSteps) * 100
 
   return (
@@ -395,7 +452,7 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
             </div>
           )}
 
-          {/* Step 4: Tattoo Details */}
+          {/* Step 4: Tattoo Details (No Images) */}
           {step === 4 && (
             <div className="space-y-6">
               {/* Budget Summary */}
@@ -506,6 +563,37 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
                 </>
               )}
 
+              {/* Continue Button */}
+              <button
+                onClick={handleContinueFromStep4}
+                className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+              >
+                Weiter
+              </button>
+            </div>
+          )}
+
+          {/* Step 5: Body Images + Color */}
+          {step === 5 && (
+            <div className="space-y-6">
+              {/* Budget Summary */}
+              <div className="p-4 bg-bg-primary rounded-lg border border-accent-purple/30">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-gray-400">Dein Budget:</p>
+                    <p className="text-2xl font-bold text-accent-purple">{selectedBudget}€</p>
+                  </div>
+                  {selectedWannadoo && (
+                    <div className="text-right">
+                      <p className="text-sm text-gray-400">Ausgewählt:</p>
+                      <p className="font-semibold">{selectedWannadoo.name}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <h3 className="text-xl font-semibold">Körperstelle & Farbe</h3>
+
               {/* Body Area Images (mandatory) */}
               <div>
                 <label className="block text-sm font-medium text-text-body mb-2">
@@ -562,18 +650,44 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
                 )}
               </div>
 
+              {/* Color Selection */}
+              <div>
+                <label className="block text-sm font-medium text-text-body mb-2">
+                  Farbe *
+                </label>
+                <p className="text-sm text-gray-400 mb-4">
+                  Möchtest du, dass dein Tattoo mit Farben gestochen wird oder klassisch in Schwarz und Schattierung?
+                </p>
+                <div className="grid grid-cols-2 gap-4">
+                  {COLOR_OPTIONS.map((color) => (
+                    <button
+                      key={String(color.value)}
+                      type="button"
+                      onClick={() => setSelectedColor(color.value)}
+                      className={`p-6 rounded-lg border-2 transition-all hover:scale-105 ${
+                        selectedColor === color.value
+                          ? 'border-accent-purple bg-accent-purple/10'
+                          : 'border-divider-light bg-bg-primary hover:border-accent-purple'
+                      }`}
+                    >
+                      <p className="font-semibold text-center text-lg">{color.label}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Continue Button */}
               <button
-                onClick={handleContinueToContact}
+                onClick={handleContinueFromStep5}
                 className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
               >
-                Weiter zu Kontaktdaten
+                Weiter
               </button>
             </div>
           )}
 
-          {/* Step 5: Contact Information */}
-          {step === 5 && (
+          {/* Step 6: Contact Information */}
+          {step === 6 && (
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               {/* Budget Summary */}
               <div className="p-4 bg-bg-primary rounded-lg border border-accent-purple/30">
@@ -642,6 +756,35 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
                 )}
               </div>
 
+              {/* Phone */}
+              <div>
+                <label className="block text-sm font-medium text-text-body mb-2">
+                  Telefon *
+                </label>
+                <input
+                  type="tel"
+                  {...register('phone', { 
+                    required: 'Telefonnummer ist erforderlich',
+                    pattern: {
+                      value: /^[+]?[\d\s\-\(\)]+$/,
+                      message: 'Bitte gib eine gültige Telefonnummer ein (nur Zahlen, +, -, Leerzeichen)'
+                    },
+                    minLength: {
+                      value: 5,
+                      message: 'Telefonnummer muss mindestens 5 Zeichen lang sein'
+                    }
+                  })}
+                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none transition-colors"
+                  placeholder="+49 123 456789"
+                />
+                {errors.phone && (
+                  <p className="text-red-400 text-sm mt-1 flex items-center gap-1">
+                    <AlertCircle size={14} />
+                    {errors.phone.message}
+                  </p>
+                )}
+              </div>
+
               {/* Submit Button */}
               <button
                 type="submit"
@@ -658,6 +801,18 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
           )}
         </div>
       </div>
+
+      {/* Drawing Canvas Overlay */}
+      {showDrawingCanvas && bodyImagePreviews[currentDrawingIndex] && (
+        <DrawingCanvas
+          key={currentDrawingIndex}
+          imageUrl={bodyImagePreviews[currentDrawingIndex]}
+          imageIndex={currentDrawingIndex}
+          totalImages={2}
+          onComplete={handleDrawingComplete}
+          onClose={handleDrawingCanvasClose}
+        />
+      )}
     </div>
   )
 }
