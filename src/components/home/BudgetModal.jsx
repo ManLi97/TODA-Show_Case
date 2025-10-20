@@ -219,9 +219,9 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
 
       // Prepare data for database with Storage URLs (not base64)
       const requestData = {
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
+        name: data.name.trim(),
+        email: data.email.trim().toLowerCase(),
+        phone: data.phone.trim(),
         budget: `${selectedBudget}€`,
         path_type: pathType,
         color: selectedColor,
@@ -730,7 +730,21 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
                 </label>
                 <input
                   type="text"
-                  {...register('name', { required: 'Name ist erforderlich' })}
+                  {...register('name', { 
+                    required: 'Name ist erforderlich',
+                    minLength: {
+                      value: 2,
+                      message: 'Name muss mindestens 2 Zeichen lang sein'
+                    },
+                    maxLength: {
+                      value: 50,
+                      message: 'Name darf maximal 50 Zeichen lang sein'
+                    },
+                    pattern: {
+                      value: /^[a-zA-ZäöüÄÖÜß\s\-]+$/,
+                      message: 'Name darf nur Buchstaben, Leerzeichen und Bindestriche enthalten'
+                    }
+                  })}
                   className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none transition-colors"
                   placeholder="Dein Name"
                 />
@@ -776,13 +790,12 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
                   type="tel"
                   {...register('phone', { 
                     required: 'Telefonnummer ist erforderlich',
-                    pattern: {
-                      value: /^[+]?[\d\s\-\(\)]+$/,
-                      message: 'Bitte gib eine gültige Telefonnummer ein (nur Zahlen, +, -, Leerzeichen)'
-                    },
-                    minLength: {
-                      value: 5,
-                      message: 'Telefonnummer muss mindestens 5 Zeichen lang sein'
+                    validate: (value) => {
+                      // Remove spaces, dashes, parentheses for validation
+                      const cleaned = value.replace(/[\s\-\(\)]/g, '')
+                      // Check if it starts with + or 0 and has 10-15 digits
+                      const isValid = /^(\+|0)\d{9,14}$/.test(cleaned)
+                      return isValid || 'Bitte gib eine gültige Telefonnummer ein (z.B. +49151234567 oder 0151234567)'
                     }
                   })}
                   className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none transition-colors"
