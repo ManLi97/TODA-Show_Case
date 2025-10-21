@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react'
+import { Instagram, Facebook, Mail, MapPin } from 'lucide-react'
 import Card from '../common/Card'
 
 const Footer = () => {
@@ -12,16 +12,12 @@ const Footer = () => {
               <h3 className="text-accent-purple mb-4">Kontakt</h3>
               <div className="space-y-3 text-text-body">
                 <div className="flex items-center gap-3">
-                  <Phone size={18} />
-                  <span>+49 123 456789</span>
-                </div>
-                <div className="flex items-center gap-3">
                   <Mail size={18} />
                   <span>info@dana-ink.com</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <MapPin size={18} />
-                  <span>Musterstraße 123, 12345 Berlin</span>
+                  <span>Osnabrücker Straße 127, 48429 Rheine</span>
                 </div>
               </div>
             </div>
@@ -50,14 +46,18 @@ const Footer = () => {
               <h3 className="text-accent-purple mb-4">Folge uns</h3>
               <div className="flex gap-4 mb-6">
                 <a 
-                  href="#" 
+                  href="https://www.instagram.com/danaink_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-bg-primary p-2 rounded-lg hover:bg-accent-purple hover:text-text-heading transition-colors"
                   aria-label="Instagram"
                 >
                   <Instagram size={24} />
                 </a>
                 <a 
-                  href="#" 
+                  href="https://www.facebook.com/people/Dana-Ink/61582658873688/" 
+                  target="_blank"                                    
+                  rel="noopener noreferrer"                         
                   className="bg-bg-primary p-2 rounded-lg hover:bg-accent-purple hover:text-text-heading transition-colors"
                   aria-label="Facebook"
                 >
@@ -66,10 +66,10 @@ const Footer = () => {
               </div>
               
               <div className="space-y-2">
-                <a href="#" className="block text-text-body hover:text-link-hover transition-colors">
+                <a href="/datenschutz" className="block text-text-body hover:text-link-hover transition-colors">
                   Datenschutz
                 </a>
-                <a href="#" className="block text-text-body hover:text-link-hover transition-colors">
+                <a href="/impressum" className="block text-text-body hover:text-link-hover transition-colors">
                   Impressum
                 </a>
               </div>

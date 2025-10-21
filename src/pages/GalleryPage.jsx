@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight, X, ZoomIn, Grid3x3, Layers } from 'lucide-react'
 import Card from '../components/common/Card'
 
@@ -13,6 +13,11 @@ const GalleryPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('alle')
   const [selectedImage, setSelectedImage] = useState(null)
   const [viewMode, setViewMode] = useState('grid') // 'grid' or 'carousel'
+  
+  // Scroll to top when page loads
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
   
   // Helper function to get size based on index
   const getSizeByIndex = (index) => {

@@ -1,10 +1,15 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { X, ZoomIn } from 'lucide-react'
 import Card from '../components/common/Card'
 import Button from '../components/common/Button'
 
 const WannaDosPage = () => {
   const [selectedImage, setSelectedImage] = useState(null)
+  
+  // Scroll to top when page loads
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
   
   // Wanna Dos data with price-tag system
   // priceTags: array of prices (optional/nullable field) - NOT displayed on UI
@@ -14,28 +19,28 @@ const WannaDosPage = () => {
       id: 'wannado_001',
       title: 'Wanna Do 1',
       size: 'large',
-      imageUrl: 'https://via.placeholder.com/400x600/6B46C1/FFFFFF?text=Wanna+Do+1',
+      imageUrl: 'https://i.ibb.co/VWf50x1t/Whats-App-Image-2025-10-20-at-16-18-56.jpg',
       priceTags: [100, 150], // Optional field for budget filtering
     },
     {
       id: 'wannado_002',
       title: 'Wanna Do 2',
       size: 'medium',
-      imageUrl: 'https://via.placeholder.com/400x400/6B46C1/FFFFFF?text=Wanna+Do+2',
+      imageUrl: 'https://i.ibb.co/3YS865nS/Whats-App-Image-2025-10-20-at-16-19-18.jpg',
       priceTags: [150, 200],
     },
     {
       id: 'wannado_003',
       title: 'Wanna Do 3',
       size: 'small',
-      imageUrl: 'https://via.placeholder.com/400x300/6B46C1/FFFFFF?text=Wanna+Do+3',
+      imageUrl: 'https://i.ibb.co/9myph8vg/Whats-App-Image-2025-10-20-at-16-19-23.jpg',
       priceTags: [100],
     },
     {
       id: 'wannado_004',
       title: 'Wanna Do 4',
       size: 'medium',
-      imageUrl: 'https://via.placeholder.com/400x400/6B46C1/FFFFFF?text=Wanna+Do+4',
+      imageUrl: 'https://i.ibb.co/MF2jRSN/Whats-App-Image-2025-10-20-at-16-19-28.jpg',
       priceTags: [200, 250],
     },
     {
@@ -176,7 +181,7 @@ const WannaDosPage = () => {
         </Button>
       </Card>
       
-      <style jsx>{`
+      <style>{`
         @keyframes fadeIn {
           from {
             opacity: 0;

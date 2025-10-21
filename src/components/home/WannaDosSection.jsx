@@ -9,17 +9,17 @@ const WannaDosSection = () => {
   const wannaDosItems = [
     {
       id: 1,
-      src: "https://via.placeholder.com/400x400/6B46C1/FFFFFF?text=Wanna+Do+1",
+      src: "https://i.ibb.co/VWf50x1t/Whats-App-Image-2025-10-20-at-16-18-56.jpg",
       title: "Wanna Do 1",
     },
     {
       id: 2,
-      src: "https://via.placeholder.com/400x400/6B46C1/FFFFFF?text=Wanna+Do+2",
+      src: "https://i.ibb.co/3YS865nS/Whats-App-Image-2025-10-20-at-16-19-18.jpg",
       title: "Wanna Do 2",
     },
     {
       id: 3,
-      src: "https://via.placeholder.com/400x400/6B46C1/FFFFFF?text=Wanna+Do+3",
+      src: "https://i.ibb.co/9myph8vg/Whats-App-Image-2025-10-20-at-16-19-23.jpg",
       title: "Wanna Do 3",
     },
   ]
