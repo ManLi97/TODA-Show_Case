@@ -36,6 +36,12 @@ const Header = () => {
             >
               Galerie
             </Link>
+            <Link 
+              to="/wannados" 
+              className={`font-medium transition-colors ${isActive('/wannados') ? 'text-link-hover' : 'text-text-body hover:text-text-heading'}`}
+            >
+              Wanna Dos
+            </Link>
             <Button to="/termin-buchen">
               Jetzt Termin buchen
             </Button>
@@ -66,6 +72,13 @@ const Header = () => {
               className={`block py-2 font-medium ${isActive('/galerie') ? 'text-link-hover' : 'text-text-body'}`}
             >
               Galerie
+            </Link>
+            <Link 
+              to="/wannados" 
+              onClick={() => setIsMenuOpen(false)}
+              className={`block py-2 font-medium ${isActive('/wannados') ? 'text-link-hover' : 'text-text-body'}`}
+            >
+              Wanna Dos
             </Link>
             <Button 
               to="/termin-buchen" 

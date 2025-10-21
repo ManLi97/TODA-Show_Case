@@ -89,7 +89,7 @@ const InstagramSection = () => {
             className="flex items-center gap-2 text-text-body hover:text-link-hover transition-colors"
           >
             <Instagram size={20} />
-            <span>@dana_ink</span>
+            <span>@danaink_</span>
           </a>
         </div>
         
