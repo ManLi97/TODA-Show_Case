@@ -2,10 +2,22 @@ import { useState } from 'react'
 import { ChevronLeft, ChevronRight, X, ZoomIn, Grid3x3, Layers } from 'lucide-react'
 import Card from '../components/common/Card'
 
+// Gallery size pattern (repeats every 9 images)
+const GALLERY_SIZE_PATTERN = [
+  'large', 'medium', 'small',
+  'medium', 'small', 'large',
+  'small', 'large', 'medium'
+]
+
 const GalleryPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('alle')
   const [selectedImage, setSelectedImage] = useState(null)
   const [viewMode, setViewMode] = useState('grid') // 'grid' or 'carousel'
+  
+  // Helper function to get size based on index
+  const getSizeByIndex = (index) => {
+    return GALLERY_SIZE_PATTERN[index % GALLERY_SIZE_PATTERN.length]
+  }
   
   // Categories
   const categories = [
@@ -26,7 +38,6 @@ const GalleryPage = () => {
     {
       id: 1,
       title: 'Ohr Tattoo',
-      size: 'medium',
       description: 'Fineline/Dotwork Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/nina_ohr_tattoo.jpg',
@@ -34,7 +45,6 @@ const GalleryPage = () => {
     {
       id: 2,
       title: 'Gesichts Tattoo',
-      size: 'large',
       description: 'Mandala Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large1.jpg',
@@ -42,7 +52,6 @@ const GalleryPage = () => {
     {
       id: 3,
       title: 'Hand Tattoo',
-      size: 'small',
       description: 'Ornamental Hand Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/1.jpg',
@@ -50,7 +59,6 @@ const GalleryPage = () => {
     {
       id: 4,
       title: 'Gesichts Tattoo',
-      size: 'medium',
       description: 'Mandala Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large2.jpg',
@@ -58,7 +66,6 @@ const GalleryPage = () => {
     {
       id: 5,
       title: 'Gesichts Tattoo',
-      size: 'small',
       description: 'Ornamental Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/5.jpg',
@@ -66,7 +73,6 @@ const GalleryPage = () => {
     {
       id: 6,
       title: 'Gesichts Tattoo',
-      size: 'medium',
       description: 'Mandala Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/4.jpg',
@@ -74,7 +80,6 @@ const GalleryPage = () => {
     {
       id: 7,
       title: 'Ohr Tattoo',
-      size: 'large',
       description: 'Fineline/Dotwork Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large3.jpg',
@@ -82,7 +87,6 @@ const GalleryPage = () => {
     {
       id: 8,
       title: 'Gesichts Tattoo',
-      size: 'small',
       description: 'Mandala Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/2.jpg',
@@ -90,7 +94,6 @@ const GalleryPage = () => {
     {
       id: 9,
       title: 'Hand Tattoo',
-      size: 'medium',
       description: 'Ornamental Finger Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/3.jpg',
@@ -98,7 +101,6 @@ const GalleryPage = () => {
     {
       id: 10,
       title: 'Ohr Tattoo',
-      size: 'medium',
       description: 'Fineline/Dotwork Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large4.jpg',
@@ -106,7 +108,6 @@ const GalleryPage = () => {
     {
       id: 11,
       title: 'Ohr Tattoo',
-      size: 'small',
       description: 'Dotwork Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/6.jpg',
@@ -114,7 +115,6 @@ const GalleryPage = () => {
     {
       id: 12,
       title: 'Hand Tattoo',
-      size: 'medium',
       description: 'Fineline Tattoo',
       image:
         'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large11.jpg',
@@ -126,13 +126,11 @@ const GalleryPage = () => {
     {
       id: 101,
       title: 'Ornamentaler Sleeve',
-      size: 'large',
       description: 'Ornamentaler Arm Sleeve',
     },
     {
       id: 102,
       title: 'Blumen Ornament',
-      size: 'medium',
       description: 'Floral Ornament',
     },
   ]
@@ -141,13 +139,11 @@ const GalleryPage = () => {
     {
       id: 201,
       title: 'Dotwork Schädel',
-      size: 'medium',
       description: 'Dotwork Totenkopf',
     },
     {
       id: 202,
       title: 'Geometrisches Dotwork',
-      size: 'medium',
       description: 'Geometrisches Muster in Dotwork',
     },
   ]
@@ -156,13 +152,11 @@ const GalleryPage = () => {
     {
       id: 301,
       title: 'Freestyle Tattoo',
-      size: 'medium',
       description: 'Individuelles Freestyle Design',
     },
     {
       id: 302,
       title: 'Kalligrafie',
-      size: 'small',
       description: 'Schriftzug in Freestyle',
     },
   ]
@@ -255,21 +249,23 @@ const GalleryPage = () => {
         /* Grid View */
         <Card>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredItems.map((item, index) => (
-              <div
-                key={item.id}
-                className="group relative cursor-pointer"
-                onClick={() => setSelectedImage(item)}
-                style={{
-                  animationDelay: `${index * 50}ms`,
-                  animation: 'fadeIn 0.5s ease-out forwards',
-                  opacity: 0,
-                }}
-              >
-                <div className={`
-                  relative overflow-hidden rounded-xl bg-dana-gray/10
-                  ${item.size === 'large' ? 'aspect-[3/4]' : item.size === 'medium' ? 'aspect-square' : 'aspect-[4/3]'}
-                `}>
+            {filteredItems.map((item, index) => {
+              const size = getSizeByIndex(index)
+              return (
+                <div
+                  key={item.id}
+                  className="group relative cursor-pointer"
+                  onClick={() => setSelectedImage(item)}
+                  style={{
+                    animationDelay: `${index * 50}ms`,
+                    animation: 'fadeIn 0.5s ease-out forwards',
+                    opacity: 0,
+                  }}
+                >
+                  <div className={`
+                    relative overflow-hidden rounded-xl bg-dana-gray/10
+                    ${size === 'large' ? 'aspect-[3/4]' : size === 'medium' ? 'aspect-square' : 'aspect-[4/3]'}
+                  `}>
                   {item.image ? (
                     <img
                       src={item.image}
@@ -295,7 +291,8 @@ const GalleryPage = () => {
                   </div>
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
         </Card>
       ) : (
@@ -391,7 +388,11 @@ const GalleryPage = () => {
             {/* Image Container */}
             <div className="bg-bg-secondary rounded-2xl p-4" onClick={(e) => e.stopPropagation()}>
               <div className={`relative rounded-xl overflow-hidden ${
-                selectedImage.size === 'large' ? 'aspect-[3/4]' : selectedImage.size === 'medium' ? 'aspect-square' : 'aspect-[4/3]'
+                (() => {
+                  const selectedIndex = filteredItems.findIndex(item => item.id === selectedImage.id)
+                  const size = getSizeByIndex(selectedIndex)
+                  return size === 'large' ? 'aspect-[3/4]' : size === 'medium' ? 'aspect-square' : 'aspect-[4/3]'
+                })()
               }`}>
                 {selectedImage.image ? (
                   <img
@@ -439,18 +440,7 @@ const GalleryPage = () => {
         </a>
       </Card>
       
-      <style jsx>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
+     
     </div>
   )
 }
