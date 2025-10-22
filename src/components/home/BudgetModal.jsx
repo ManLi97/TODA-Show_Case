@@ -236,14 +236,23 @@ const BudgetModal = ({ isOpen, onClose, onOpenCalculator }) => {
         submitted_at: new Date().toISOString()
       }
 
-      // TODO: Insert into budget_requests table when created (Phase 5)
       console.log('Budget request data ready for database:', requestData)
-      
-      // For now, just log success - table doesn't exist yet
-      // When table is created, add: await supabase.from('budget_requests').insert([requestData]).select()
 
+      // Insert into Supabase database
+      console.log('Inserting data into Supabase database...')
+      const { data: insertedData, error: insertError } = await supabase
+        .from('budget_requests')
+        .insert([requestData])
+        .select()
+
+      if (insertError) {
+        console.error('Database insertion error:', insertError)
+        throw new Error(`Database error: ${insertError.message}`)
+      }
+
+      console.log('Successfully saved to database:', insertedData)
       setSubmitStatus('success')
-      setStep(7)  // Go to success screen instead of toast
+      setStep(7)  // Go to success screen
     } catch (error) {
       console.error('Submission error:', error)
       setSubmitStatus('error')
