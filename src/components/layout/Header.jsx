@@ -1,13 +1,30 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import Button from '../common/Button'
+import { smoothScrollTo } from '../../utils/smoothScroll'
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
   
   const isActive = (path) => location.pathname === path
+  
+  const scrollToPriceCalculator = (e) => {
+    e.preventDefault()
+    if (location.pathname === '/') {
+      // Already on homepage, just scroll
+      smoothScrollTo('preiskalkulator')
+    } else {
+      // Navigate to homepage first, then scroll
+      navigate('/')
+      setTimeout(() => {
+        smoothScrollTo('preiskalkulator')
+      }, 100)
+    }
+    setIsMenuOpen(false)
+  }
   
   return (
     <header className="sticky top-0 z-50 bg-bg-primary/95 backdrop-blur-md border-b border-divider-light">
@@ -42,8 +59,8 @@ const Header = () => {
             >
               Wanna Dos
             </Link>
-            <Button to="/termin-buchen">
-              Jetzt Termin buchen
+            <Button onClick={scrollToPriceCalculator}>
+              Preis für mein Tattoo anfragen
             </Button>
           </nav>
           
@@ -81,11 +98,10 @@ const Header = () => {
               Wanna Dos
             </Link>
             <Button 
-              to="/termin-buchen" 
               className="mt-4 w-full text-center"
-              onClick={() => setIsMenuOpen(false)}
+              onClick={scrollToPriceCalculator}
             >
-              Jetzt Termin buchen
+              Preis für mein Tattoo anfragen
             </Button>
           </nav>
         )}

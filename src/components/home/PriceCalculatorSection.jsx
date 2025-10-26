@@ -10,7 +10,7 @@ const PriceCalculatorSection = () => {
 
   return (
     <>
-      <section className="container-custom mt-12">
+      <section id="preiskalkulator" className="container-custom mt-12">
         <Card className="bg-bg-secondary/50 border-2 border-divider-light">
           <div className="text-center py-12">
             <Calculator size={48} className="mx-auto mb-4 text-accent-purple" />

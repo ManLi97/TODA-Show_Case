@@ -1,15 +1,26 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { X, ZoomIn } from 'lucide-react'
 import Card from '../components/common/Card'
 import Button from '../components/common/Button'
+import { smoothScrollTo } from '../utils/smoothScroll'
 
 const WannaDosPage = () => {
   const [selectedImage, setSelectedImage] = useState(null)
+  const navigate = useNavigate()
   
   // Scroll to top when page loads
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+  
+  const scrollToPriceCalculator = (e) => {
+    e.preventDefault()
+    navigate('/')
+    setTimeout(() => {
+      smoothScrollTo('preiskalkulator')
+    }, 100)
+  }
   
   // Wanna Dos data with price-tag system
   // priceTags: array of prices (optional/nullable field) - NOT displayed on UI
@@ -176,8 +187,8 @@ const WannaDosPage = () => {
         <p className="text-text-body mb-6">
           Lass uns gemeinsam dein Traumtattoo verwirklichen!
         </p>
-        <Button to="/termin-buchen">
-          Jetzt Termin buchen
+        <Button onClick={scrollToPriceCalculator}>
+          Preis für mein Tattoo anfragen
         </Button>
       </Card>
       
