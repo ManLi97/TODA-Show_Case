@@ -12,7 +12,9 @@ export const smoothScrollTo = (elementId, duration = 1500) => {
   const element = document.getElementById(elementId)
   if (!element) return
 
-  const targetPosition = element.getBoundingClientRect().top + window.pageYOffset
+  // Offset for sticky header + some padding (adjust this value if needed)
+  const headerOffset = 120
+  const targetPosition = element.getBoundingClientRect().top + window.pageYOffset - headerOffset
   const startPosition = window.pageYOffset
   const distance = targetPosition - startPosition
   let startTime = null

@@ -26,18 +26,33 @@ const Header = () => {
     setIsMenuOpen(false)
   }
   
+  const handleLogoClick = (e) => {
+    e.preventDefault()
+    if (location.pathname === '/') {
+      // Already on homepage, scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      // Navigate to homepage
+      navigate('/')
+    }
+  }
+  
   return (
     <header className="sticky top-0 z-50 bg-bg-primary/95 backdrop-blur-md border-b border-divider-light">
       <div className="container-custom">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
+          <a 
+            href="/" 
+            onClick={handleLogoClick}
+            className="flex items-center cursor-pointer"
+          >
             <img
               src="https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/LOGO-purple_dana_ink_tattoo.png"
               alt="Dana Ink Logo"
               className="h-14 md:h-20 lg:h-24 w-auto"
             />
-          </Link>
+          </a>
           
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
