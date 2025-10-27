@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, X, ZoomIn, Grid3x3, Layers } from 'lucide-react'
 import Card from '../components/common/Card'
+import { smoothScrollTo } from '../utils/smoothScroll'
 
 // Gallery size pattern (repeats every 9 images)
 const GALLERY_SIZE_PATTERN = [
@@ -13,11 +15,20 @@ const GalleryPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('alle')
   const [selectedImage, setSelectedImage] = useState(null)
   const [viewMode, setViewMode] = useState('grid') // 'grid' or 'carousel'
+  const navigate = useNavigate()
   
   // Scroll to top when page loads
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+  
+  const scrollToPriceCalculator = (e) => {
+    e.preventDefault()
+    navigate('/')
+    setTimeout(() => {
+      smoothScrollTo('preiskalkulator')
+    }, 100)
+  }
   
   // Helper function to get size based on index
   const getSizeByIndex = (index) => {
@@ -437,12 +448,12 @@ const GalleryPage = () => {
         <p className="text-text-body mb-6">
           Lass uns gemeinsam dein Traumtattoo verwirklichen!
         </p>
-        <a
-          href="/termin-buchen"
+        <button
+          onClick={scrollToPriceCalculator}
           className="inline-block bg-cta text-white px-8 py-3 rounded-lg font-semibold hover:bg-cta-hover transition-colors"
         >
-          Jetzt Termin buchen
-        </a>
+          Preis für mein Tattoo anfragen
+        </button>
       </Card>
       
      

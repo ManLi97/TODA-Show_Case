@@ -1,7 +1,13 @@
 import Card from '../common/Card'
 import Button from '../common/Button'
+import { smoothScrollTo } from '../../utils/smoothScroll'
 
 const AboutSection = () => {
+  const scrollToPriceCalculator = (e) => {
+    e.preventDefault()
+    smoothScrollTo('preiskalkulator')
+  }
+  
   return (
     <section className="container-custom mt-12">
       <Card>
@@ -24,8 +30,8 @@ const AboutSection = () => {
               ich ausschließlich mit hochwertigen Farben und modernster Ausrüstung.
             </p>
             
-            <Button to="/termin-buchen">
-              Jetzt Termin buchen
+            <Button onClick={scrollToPriceCalculator}>
+              Preis für mein Tattoo anfragen
             </Button>
           </div>
           
