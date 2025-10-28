@@ -1,0 +1,188 @@
+{
+  "website_content": {
+    "user_id": "da7a0001-0000-0000-0000-000000000001",
+    "hero_title": "Dein Tattoo von Dana - ",
+    "hero_subtitle": "Genauso wie Du es dir vorstellst",
+    "hero_image_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/hero+image_dana_website.jpg",
+    "hero_badge_1": "Hygiene",
+    "hero_badge_2": "Kundenorientiert",
+    "hero_badge_3": "Nachsorge",
+    "about_header": "Mit Dana",
+    "about_subheader": "Dein Tattoo verwirklichen",
+    "about_text": "Mit 2 Jahren Erfahrung in der Tattoo-Kunst bin ich noch \"frish dabei\", aber bringe deine Visionen auf die Haut. Jedes Tattoo ist ein Kunstwerk, das mit Leidenschaft und Präzision geschaffen wird.\n\nIn den Studios, in denen ich arbeite, lege ich größten Wert auf Hygiene, individuelle Beratung und eine entspannte Atmosphäre. Vom ersten Gespräch bis zur vollständigen Heilung begleite ich dich durch den gesamten Prozess.\n\nSpezialisiert auf Ornamental & Dotwork, arbeite ich ausschließlich mit hochwertigen Farben und modernster Ausrüstung.",
+    "about_image_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/dana_portrait_website.jpg",
+    "gallery_section_title": "Galerie",
+    "gallery_page_title": "Galerie",
+    "gallery_page_subtitle": "Entdecke meine Tattoo-Kunstwerke",
+    "gallery_category_1_name": "Ear/Face/Hand",
+    "gallery_category_2_name": "Ornamental",
+    "gallery_category_3_name": "Dotwork",
+    "instagram_section_title": "Dana auf Instagram",
+    "instagram_handle": "@danaink_",
+    "instagram_url": "https://www.instagram.com/danaink_/",
+    "instagram_video_1_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/insta_feed_videos/f2be8dddbaf84117b9de27cf825f1541.MOV",
+    "instagram_video_2_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/insta_feed_videos/b1a40918971f483da8c45c9e9a9c707e.MOV",
+    "instagram_video_3_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/insta_feed_videos/836290824b8549fab8edfc3e897f8cb1.MOV",
+    "instagram_video_4_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/insta_feed_videos/2b2462c7e0fd4ab29ceb8d1982b5987c.MOV",
+    "instagram_cta_button_text": "Jetzt Instagram ansehen",
+    "wannado_section_enabled": true,
+    "wannado_section_title": "Wanna Dos",
+    "wannado_page_title": "Wanna Dos",
+    "wannado_page_subtitle": "Meine Tattoos, die ich gerne stechen möchte",
+    "wannado_highlight_1_id": null,
+    "wannado_highlight_2_id": null,
+    "wannado_highlight_3_id": null,
+    "partners_section_enabled": true,
+    "partners_section_title": "Partner Studios & Kollaborationen",
+    "partners_list": [
+      {
+        "name": "Manasink",
+        "url": "https://www.instagram.com/manasink/"
+      },
+      {
+        "name": "Studio Berlin",
+        "url": null
+      },
+      {
+        "name": "Ink Masters",
+        "url": null
+      },
+      {
+        "name": "Black Rose",
+        "url": null
+      }
+    ],
+    "testimonials_section_enabled": true,
+    "testimonials_section_title": "Was unsere Kunden sagen",
+    "contact_email": "info@dana-ink.com",
+    "contact_phone": null,
+    "contact_address": "Osnabrücker Straße 127, 48429 Rheine",
+    "facebook_url": "https://www.facebook.com/people/Dana-Ink/61582658873688/",
+    "tiktok_url": null,
+    "show_email": true,
+    "show_phone": false,
+    "show_address": true,
+    "logo_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/LOGO-purple_dana_ink_tattoo.png",
+    "logo_alt_text": "Dana Ink Logo",
+    "site_name": "Dana Ink",
+    "meta_title": "Dana Ink - Tattoo Artist Rheine | Ornamental & Dotwork",
+    "meta_description": "Professional tattoo artist specializing in Ornamental and Dotwork designs. Based in Rheine, Germany. Book your custom tattoo today.",
+    "og_title": "Dana Ink - Tattoo Artist",
+    "og_description": "Professional tattoo artist specializing in Ornamental and Dotwork designs.",
+    "og_image": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/hero+image_dana_website.jpg",
+    "favicon_url": null,
+    "selected_theme_id": "00000000-0000-0000-0000-000000000001",
+    "custom_css": null
+  },
+  "wannado_designs": [
+    {
+      "user_id": "da7a0001-0000-0000-0000-000000000001",
+      "name": "Wanna Do 1",
+      "description": null,
+      "image_url": "https://i.ibb.co/VWf50x1t/Whats-App-Image-2025-10-20-at-16-18-56.jpg",
+      "price_min": 100,
+      "price_max": 150,
+      "size": "large",
+      "display_order": 0,
+      "is_visible": true
+    },
+    {
+      "user_id": "da7a0001-0000-0000-0000-000000000001",
+      "name": "Wanna Do 2",
+      "description": null,
+      "image_url": "https://i.ibb.co/3YS865nS/Whats-App-Image-2025-10-20-at-16-19-18.jpg",
+      "price_min": 150,
+      "price_max": 200,
+      "size": "medium",
+      "display_order": 1,
+      "is_visible": true
+    },
+    {
+      "user_id": "da7a0001-0000-0000-0000-000000000001",
+      "name": "Wanna Do 3",
+      "description": null,
+      "image_url": "https://i.ibb.co/9myph8vg/Whats-App-Image-2025-10-20-at-16-19-23.jpg",
+      "price_min": 100,
+      "price_max": 100,
+      "size": "small",
+      "display_order": 2,
+      "is_visible": true
+    },
+    {
+      "user_id": "da7a0001-0000-0000-0000-000000000001",
+      "name": "Wanna Do 4",
+      "description": null,
+      "image_url": "https://i.ibb.co/MF2jRSN/Whats-App-Image-2025-10-20-at-16-19-28.jpg",
+      "price_min": 200,
+      "price_max": 250,
+      "size": "medium",
+      "display_order": 3,
+      "is_visible": true
+    }
+  ],
+  "testimonials": [
+    {
+      "user_id": "da7a0001-0000-0000-0000-000000000001",
+      "customer_name": "Lena H.",
+      "rating": 5,
+      "text": "Super liebe Tätowiererin, tolle Beratung und sehr saubere Arbeit. Ich habe mich rundum wohlgefühlt – das Ergebnis ist hat meine Erwartungen zu 100% übertroffen ☺️ Absolute Empfehlung!",
+      "display_order": 0,
+      "is_visible": true
+    },
+    {
+      "user_id": "da7a0001-0000-0000-0000-000000000001",
+      "customer_name": "Tom S.",
+      "rating": 5,
+      "text": "Ich war heute spontan zum tätowieren bei Dana und mein tattoo wurde sowas von genau und detailliert gemacht. Ich bin total begeistert, Dana ist super lieb und ich bin mehr als zufrieden mit dem tattoo!",
+      "display_order": 1,
+      "is_visible": true
+    },
+    {
+      "user_id": "da7a0001-0000-0000-0000-000000000001",
+      "customer_name": "Olivia",
+      "rating": 5,
+      "text": "Bin super zufrieden, tolle Beratung! Ich habe mein tattoo bei Dana stechen lassen sie hat mir ein tolles Motiv zusammengestellt und mit viel Geduld geschaut wie es am besten aussieht Dankeschön 😊❤️",
+      "display_order": 2,
+      "is_visible": true
+    }
+  ],
+  "gallery_categories": [
+    {
+      "image_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_9397.JPG",
+      "category": "category1",
+      "display_order": 0
+    },
+    {
+      "image_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_9850.JPG",
+      "category": "category2",
+      "display_order": 1
+    },
+    {
+      "image_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_1201.JPG",
+      "category": "category1",
+      "display_order": 2
+    },
+    {
+      "image_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/nina_ohr_tattoo.jpg",
+      "category": "category1",
+      "display_order": 3
+    },
+    {
+      "image_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_2788.JPG",
+      "category": "category2",
+      "display_order": 4
+    },
+    {
+      "image_url": "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/B4FBBBD2-6499-4872-A790-2EC34218AC0D.JPG",
+      "category": "category3",
+      "display_order": 5
+    }
+  ],
+  "meta": {
+    "schema_version": "Option A",
+    "extracted_date": "2025-10-28T15:34:57.786Z",
+    "total_fields": 55,
+    "user_id": "da7a0001-0000-0000-0000-000000000001",
+    "theme_id": "00000000-0000-0000-0000-000000000001"
+  }
+}

@@ -304,7 +304,7 @@ POST /api/v1/sites/:site_id/domains
 **Q20: Any deployment constraints?**  
 **A:** Minor considerations:
 - Need to enable Netlify Edge Functions (free tier supports them)
-- Wildcard DNS may require Pro plan ($19/month) - need to verify
+- Wildcard DNS may requirs Pro plan ($19/month) - which Tomek is subscribed to
 - Custom domain limit varies by plan
 - SSL certificates auto-provision (Let's Encrypt)
 
