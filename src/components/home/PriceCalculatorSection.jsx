@@ -10,7 +10,7 @@ const PriceCalculatorSection = () => {
 
   return (
     <>
-      <section className="container-custom mt-12">
+      <section id="preiskalkulator" className="container-custom mt-12">
         <Card className="bg-bg-secondary/50 border-2 border-divider-light">
           <div className="text-center py-12">
             <Calculator size={48} className="mx-auto mb-4 text-accent-purple" />
@@ -22,7 +22,7 @@ const PriceCalculatorSection = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-2xl mx-auto">
               <button
                 onClick={() => setIsBudgetModalOpen(true)}
-                className="flex items-center justify-center gap-3 px-6 py-4 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors border border-cta-border shadow-btn-cta"
+                className="flex items-center justify-center gap-3 px-6 py-4 bg-bg-primary text-text-body rounded-lg font-semibold hover:bg-divider-light hover:text-white border border-divider-light transition-colors"
               >
                 <Wallet size={24} />
                 Ich habe ein Budget
@@ -30,7 +30,7 @@ const PriceCalculatorSection = () => {
               
               <button
                 onClick={() => setIsCalculatorModalOpen(true)}
-                className="flex items-center justify-center gap-3 px-6 py-4 bg-bg-primary text-text-body rounded-lg font-semibold hover:bg-divider-light hover:text-white border border-divider-light transition-colors"
+                className="flex items-center justify-center gap-3 px-6 py-4 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors border border-cta-border shadow-btn-cta"
               >
                 <Calculator size={24} />
                 Mein Tattoo kalkulieren lassen
