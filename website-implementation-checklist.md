@@ -33,11 +33,13 @@ Each checkpoint needs:
 
 **Goal:** Extract Dana's hard-coded content and migrate to database
 
-**Estimated Effort:** 1-2 days
+**Estimated Effort:** 1-2 days  
+**Actual Effort:** 1 day (+ schema audit iteration)  
+**Status:** ✅ **COMPLETE** (2025-10-28)
 
 ### **Tasks:**
 
-- [ ] **1.1** Create content extraction script
+- [x] **1.1** Create content extraction script
   - Parse JSX components for all hard-coded content
   - Extract: Hero (title, subtitle, image URL)
   - Extract: About (title, text, image URL)
@@ -45,32 +47,61 @@ Each checkpoint needs:
   - Extract: Gallery (all image URLs with order)
   - Output as JSON or SQL INSERT statements
 
-- [ ] **1.2** Validate extracted content
+- [x] **1.2** Validate extracted content
   - Review extracted data for accuracy
   - Ensure no content missed
   - Verify image URLs are complete and accessible
 
-- [ ] **1.3** Prepare database inserts
+- [x] **1.3** Prepare database inserts
   - Format as SQL INSERT for `website_content` table
   - Format as SQL INSERTs for `gallery_images` table
   - Include Dana's user_id: `da7a0001-0000-0000-0000-000000000001`
   - Set initial theme_id (we'll provide after Migration 005)
 
-- [ ] **1.4** Test insert locally
+- [x] **1.4** Test insert locally
   - Insert into test Supabase project (if available)
   - OR provide SQL to PWA AI for validation
 
 **Done Criteria:**
-- ✅ All Dana content extracted
-- ✅ SQL INSERT statements ready
+- ✅ All Dana content extracted (55 fields)
+- ✅ SQL INSERT statements ready and executed
 - ✅ No missing content confirmed
 
 **Checkpoint 1 Deliverable:**
-- Content extraction script (code)
-- Extracted content (JSON or SQL)
-- Confirmation all content captured
+- ✅ Content extraction script (`multi-tenant/scripts/extract-dana-content-complete.js`)
+- ✅ Extracted content (`multi-tenant/migrations/data/dana-content-complete.json`)
+- ✅ Migration SQL executed successfully (`multi-tenant/migrations/data/dana-content-complete.sql`)
 
-**Blocker Check:** Any content that can't be extracted programmatically?
+**Blocker Check:** None encountered
+
+---
+
+### **Phase 1 Completion Notes**
+
+**What Was Delivered:**
+- 55 fields extracted for `website_content` table (Option A approved)
+- 4 `wannado_designs` rows with price tags (Budget Modal ready)
+- 3 `testimonials` rows with ratings
+- 6 `gallery_images` updated with categories (Price Modal ready)
+- All critical connections validated (Budget Modal filtering, Price Modal categories)
+
+**Key Takeaways:**
+- Schema evolved during Phase 1: Started with 24 fields → Comprehensive audit identified 67 → Option A approved 55 fields
+- Contact visibility toggles added (`show_phone = false` for Dana's preference)
+- Wanna Do price tags critical for Budget Modal Step 3 filtering
+- Gallery category names critical for Price Modal Step 3 style selection
+
+**Challenges Encountered:**
+- Initial extraction needed update after schema audit revealed missing fields (hero badges, gallery categories, Instagram videos, Wanna Dos with prices)
+- Database insertion error (duplicate key) - resolved by deleting existing row
+- Wannado highlight IDs needed manual UPDATE after main migration (by design)
+
+**Important for Future Phases:**
+- Dana's IDs: user_id = `da7a0001-0000-0000-0000-000000000001`, theme_id = `00000000-0000-0000-0000-000000000001`
+- CTA buttons, calculator text, success messages remain hardcoded (per Option A)
+- Opening hours remain hardcoded (per Tomek's request)
+- All active files moved to `multi-tenant/` folder for organization
+- Reference doc created: `multi-tenant/PHASE1_REFERENCE.md` (quick lookup for Phases 2-10)
 
 ---
 
@@ -498,7 +529,7 @@ Each checkpoint needs:
 
 | Phase | Status | Started | Completed | Blocker? |
 |-------|--------|---------|-----------|----------|
-| 1. Content Extraction | ⏸️ Not Started | - | - | - |
+| 1. Content Extraction | ✅ Complete | 2025-10-28 | 2025-10-28 | None |
 | 2. Domain Routing | ⏸️ Not Started | - | - | - |
 | 3. Tenant Provider | ⏸️ Not Started | - | - | - |
 | 4. Component Refactor (Part 1) | ⏸️ Not Started | - | - | - |
@@ -516,7 +547,7 @@ Each checkpoint needs:
 - ✅ Approved & Complete
 - ⚠️ Blocked
 
-### **Current Phase:** None (awaiting approval to start)
+### **Current Phase:** Phase 2 - Domain Routing (Ready to start)
 
 ---
 
