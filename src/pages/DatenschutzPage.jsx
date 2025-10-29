@@ -10,11 +10,11 @@ const DatenschutzPage = () => {
   return (
     <div className="container-custom py-8">
       <Card>
-        <h1 className="text-accent-purple mb-6">Datenschutzerklärung</h1>
+        <h1 className="text-accent-gold mb-6">Datenschutzerklärung</h1>
         
         <div className="prose prose-invert max-w-none text-text-body space-y-6">
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">1. Datenschutz auf einen Blick</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">1. Datenschutz auf einen Blick</h2>
             <h3 className="text-xl font-semibold mb-3">Allgemeine Hinweise</h3>
             <p>
               Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten 
@@ -25,7 +25,7 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">2. Datenerfassung auf dieser Website</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">2. Datenerfassung auf dieser Website</h2>
             <h3 className="text-xl font-semibold mb-3">Wer ist verantwortlich für die Datenerfassung auf dieser Website?</h3>
             <p>
               Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten 
@@ -40,7 +40,7 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">3. Hosting</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">3. Hosting</h2>
             <p>
               Wir hosten die Inhalte unserer Website bei folgendem Anbieter:
             </p>
@@ -58,7 +58,7 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">4. Allgemeine Hinweise und Pflichtinformationen</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">4. Allgemeine Hinweise und Pflichtinformationen</h2>
             <h3 className="text-xl font-semibold mb-3">Datenschutz</h3>
             <p>
               Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre 
@@ -68,7 +68,7 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">5. Datenerfassung auf dieser Website</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">5. Datenerfassung auf dieser Website</h2>
             <h3 className="text-xl font-semibold mb-3">Kontaktformular</h3>
             <p>
               Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular 
@@ -78,7 +78,7 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">6. Plugins und Tools</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">6. Plugins und Tools</h2>
             <h3 className="text-xl font-semibold mb-3">Instagram</h3>
             <p>
               Auf dieser Website sind Funktionen des Dienstes Instagram eingebunden. Diese Funktionen werden 
@@ -92,13 +92,13 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">7. Hinweis zur verantwortlichen Stelle</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">7. Hinweis zur verantwortlichen Stelle</h2>
             <p>
               Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:
             </p>
             <div className="bg-bg-primary p-4 rounded-lg">
               <p>
-                <strong>Dana Ink</strong><br />
+                <strong>[Dein Studio Name]</strong><br />
                 [Ihre Adresse]<br />
                 [PLZ] [Ort]<br />
                 Deutschland
@@ -115,7 +115,7 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">8. Speicherdauer</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">8. Speicherdauer</h2>
             <p>
               Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben 
               Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein 
@@ -126,7 +126,7 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">9. Rechte der betroffenen Person</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">9. Rechte der betroffenen Person</h2>
             <p>Sie haben folgende Rechte:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Recht auf Auskunft über Ihre bei uns gespeicherten personenbezogenen Daten</li>
@@ -139,7 +139,7 @@ const DatenschutzPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">10. Beschwerderecht</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">10. Beschwerderecht</h2>
             <p>
               Sie haben das Recht, sich bei einer Aufsichtsbehörde über die Verarbeitung personenbezogener Daten 
               durch uns zu beschweren. Die zuständige Aufsichtsbehörde ist die Datenschutzbehörde des Bundeslandes, 

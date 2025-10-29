@@ -8,21 +8,21 @@ const TestimonialsSection = () => {
   const testimonials = [
     {
       id: 1,
-      name: "Lena H.",
+      name: "Sarah M.",
       rating: 5,
-      text: "Super liebe Tätowiererin, tolle Beratung und sehr saubere Arbeit. Ich habe mich rundum wohlgefühlt – das Ergebnis ist hat meine Erwartungen zu 100% übertroffen ☺️ Absolute Empfehlung!"
+      text: "Professionelle Arbeit und super Beratung! Ich habe mich vom ersten Moment an wohlgefühlt. Das Ergebnis ist genau so geworden, wie ich es mir vorgestellt habe. Absolute Empfehlung!"
     },
     {
       id: 2,
-      name: "Tom S.",
+      name: "Michael K.",
       rating: 5,
-      text: "Ich war heute spontan zum tätowieren bei Dana und mein tattoo wurde sowas von genau und detailliert gemacht. Ich bin total begeistert, Dana ist super lieb und ich bin mehr als zufrieden mit dem tattoo!"
+      text: "Sehr detaillierte und präzise Arbeit. Die Atmosphäre im Studio ist entspannt und hygienisch einwandfrei. Mein Tattoo ist ein echtes Kunstwerk geworden!"
     },
     {
       id: 3,
-      name: "Olivia",
+      name: "Lisa B.",
       rating: 5,
-      text: "Bin super zufrieden, tolle Beratung! Ich habe mein tattoo bei Dana stechen lassen sie hat mir ein tolles Motiv zusammengestellt und mit viel Geduld geschaut wie es am besten aussieht Dankeschön 😊❤️"
+      text: "Tolle Beratung und kreative Umsetzung meiner Ideen. Es wurde sich viel Zeit genommen, um das perfekte Design zu finden. Ich komme definitiv wieder!"
     },
   ]
   
@@ -37,13 +37,13 @@ const TestimonialsSection = () => {
   return (
     <section className="container-custom mt-12">
       <Card>
-        <h2 className="text-accent-purple mb-8 text-center">Was unsere Kunden sagen</h2>
+        <h2 className="text-accent-gold mb-8 text-center">Was unsere Kunden sagen</h2>
         
         <div className="relative max-w-3xl mx-auto">
           <div className="flex items-center justify-between">
             <button 
               onClick={prevTestimonial}
-              className="p-2 rounded-lg bg-bg-primary hover:bg-accent-purple hover:text-text-heading transition-colors"
+              className="p-2 rounded-lg bg-bg-primary hover:bg-accent-gold hover:text-text-heading transition-colors"
               aria-label="Vorheriges Testimonial"
             >
               <ChevronLeft size={24} />
@@ -54,7 +54,7 @@ const TestimonialsSection = () => {
                 {/* Stars */}
                 <div className="flex justify-center gap-1 mb-4">
                   {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                    <Star key={i} size={20} className="fill-accent-purple text-accent-purple" />
+                    <Star key={i} size={20} className="fill-accent-gold text-accent-gold" />
                   ))}
                 </div>
                 
@@ -64,7 +64,7 @@ const TestimonialsSection = () => {
                 </p>
                 
                 {/* Name */}
-                <p className="font-semibold text-accent-purple">
+                <p className="font-semibold text-accent-gold">
                   {testimonials[currentIndex].name}
                 </p>
               </div>
@@ -72,7 +72,7 @@ const TestimonialsSection = () => {
             
             <button 
               onClick={nextTestimonial}
-              className="p-2 rounded-lg bg-bg-primary hover:bg-accent-purple hover:text-text-heading transition-colors"
+              className="p-2 rounded-lg bg-bg-primary hover:bg-accent-gold hover:text-text-heading transition-colors"
               aria-label="Nächstes Testimonial"
             >
               <ChevronRight size={24} />
@@ -86,7 +86,7 @@ const TestimonialsSection = () => {
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 className={`w-2 h-2 rounded-full transition-colors ${
-                  index === currentIndex ? 'bg-accent-purple' : 'bg-accent-gray'
+                  index === currentIndex ? 'bg-accent-gold' : 'bg-accent-gray'
                 }`}
                 aria-label={`Gehe zu Testimonial ${index + 1}`}
               />

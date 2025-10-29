@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { X, ArrowLeft, Check, AlertCircle, Upload, Trash2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import { supabase } from '../../lib/supabaseClient'
-import { uploadRequestImages } from '../../utils/imageStorage'
+// DEMO MODE: Database imports disabled
+// import { supabase } from '../../lib/supabaseClient'
+// import { uploadRequestImages } from '../../utils/imageStorage'
 import DrawingCanvas from '../common/DrawingCanvas'
 
 // Style options - 4 tattoo styles
@@ -86,16 +87,16 @@ const CalculatorModal = ({ isOpen, onClose }) => {
   }
 
   const handleContinueFromStep1 = () => {
-    if (selectedZones.length === 0) {
-      displayToast('error', 'Bitte wähle mindestens eine Körperstelle aus')
-      return
-    }
+    // DEMO MODE: Zone selection is optional
     setStep(2)
   }
 
   const handleContinueFromStep2 = () => {
-    if (!bodyImages[0] || !bodyImages[1]) {
-      setImageError('Bitte lade 2 Bilder der Körperstelle hoch, um fortzufahren')
+    // DEMO MODE: Images are optional
+    // If images exist, show drawing canvas. If not, skip to next step.
+    if (!bodyImages[0] && !bodyImages[1]) {
+      setImageError('')
+      setStep(3) // Skip to style selection
       return
     }
     setImageError('')
@@ -125,45 +126,18 @@ const CalculatorModal = ({ isOpen, onClose }) => {
   }
 
   const handleContinueFromStep3 = () => {
-    if (!selectedStyle) {
-      displayToast('error', 'Bitte wähle einen Stil aus')
-      return
-    }
+    // DEMO MODE: Style selection is optional
     setStep(4)
   }
 
   const handleContinueFromStep4 = () => {
-    if (selectedColor === null) {
-      displayToast('error', 'Bitte wähle eine Farboption aus')
-      return
-    }
+    // DEMO MODE: Color selection is optional
     setStep(5)
   }
 
   const handleContinueFromStep5 = async () => {
-    // Validate description
-    const description = getValues('description')
-    if (!description || description.trim() === '') {
-      setDescriptionError('Beschreibung ist erforderlich')
-      return
-    }
+    // DEMO MODE: All fields are optional
     setDescriptionError('')
-
-    // Check if reference images question is answered
-    if (hasReferenceImages === null) {
-      displayToast('error', 'Bitte beantworte die Frage zu Referenzbildern')
-      return
-    }
-
-    // If YES to reference images, check if at least one image is uploaded
-    if (hasReferenceImages === true) {
-      const hasAtLeastOneImage = inspirationImages.some(img => img !== null)
-      if (!hasAtLeastOneImage) {
-        displayToast('error', 'Bitte lade mindestens ein Referenzbild hoch oder wähle "NEIN"')
-        return
-      }
-    }
-
     setStep(6)
   }
 
@@ -227,51 +201,20 @@ const CalculatorModal = ({ isOpen, onClose }) => {
     setSubmitStatus(null)
 
     try {
-      // Upload all images to Supabase Storage
-      // markedImages and inspirationImagePreviews are already base64 strings
-      console.log('Uploading images to Supabase Storage...')
-      const uploadedUrls = await uploadRequestImages({
-        bodyImage1: markedImages[0],
-        bodyImage2: markedImages[1],
-        inspirationImage1: inspirationImagePreviews[0] || '',
-        inspirationImage2: inspirationImagePreviews[1] || '',
-        inspirationImage3: inspirationImagePreviews[2] || ''
-      })
-      console.log('Images uploaded successfully:', uploadedUrls)
-
-      // Prepare data for database
-      const requestData = {
-        name: data.name.trim(),
-        email: data.email.trim().toLowerCase(),
-        phone: data.phone.trim(),
-        has_existing_tattoo: data.hasExistingTattoo === 'yes',
-        body_part: selectedZones.join(', '),
-        selected_zones: selectedZones,
+      // DEMO MODE: Database disabled - Mock success response
+      console.log('Demo Mode: Form submitted (not saved to database)')
+      console.log('Form data:', {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        zones: selectedZones,
         style: selectedStyle,
         color: selectedColor,
-        description: data.description,
-        body_image_1: uploadedUrls.body_image_1,
-        body_image_2: uploadedUrls.body_image_2,
-        inspiration_image_1: uploadedUrls.inspiration_image_1,
-        inspiration_image_2: uploadedUrls.inspiration_image_2,
-        inspiration_image_3: uploadedUrls.inspiration_image_3,
-        source: 'price_calculator',
-        submitted_at: new Date().toISOString()
-      }
+        description: data.description
+      })
 
-      // Insert into Supabase database
-      console.log('Inserting data into Supabase database...')
-      const { data: insertedData, error: insertError } = await supabase
-        .from('price_requests')
-        .insert([requestData])
-        .select()
-
-      if (insertError) {
-        console.error('Database insertion error:', insertError)
-        throw new Error(`Database error: ${insertError.message}`)
-      }
-
-      console.log('Successfully saved to database:', insertedData)
+      // Simulate loading delay for realistic UX
+      await new Promise(resolve => setTimeout(resolve, 1500))
       setSubmitStatus('success')
       setStep(7) // Go to success screen
     } catch (error) {
@@ -340,7 +283,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                   <ArrowLeft size={24} />
                 </button>
               )}
-              <h2 className="text-2xl font-bold text-accent-purple">Mein Tattoo kalkulieren lassen</h2>
+              <h2 className="text-2xl font-bold text-accent-gold">Mein Tattoo kalkulieren lassen</h2>
             </div>
             <button
               onClick={handleClose}
@@ -355,7 +298,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
             <>
               <div className="w-full bg-bg-primary rounded-full h-2">
                 <div
-                  className="bg-accent-purple h-2 rounded-full transition-all duration-300"
+                  className="bg-accent-gold h-2 rounded-full transition-all duration-300"
                   style={{ width: `${progressPercentage}%` }}
                 />
               </div>
@@ -488,7 +431,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                     onClick={() => setShowHeadSubmenu(false)}
                   />
                   {/* Submenu */}
-                  <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[61] bg-bg-secondary border-2 border-accent-purple rounded-lg p-6 shadow-2xl min-w-[280px]">
+                  <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[61] bg-bg-secondary border-2 border-accent-gold rounded-lg p-6 shadow-2xl min-w-[280px]">
                     <p className="text-sm text-gray-400 mb-4 text-center">Wo genau am Kopf?</p>
                     <div className="grid grid-cols-2 gap-3">
                       {[
@@ -500,7 +443,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                         <button
                           key={option.value}
                           onClick={() => handleHeadOptionSelect(option.value)}
-                          className="px-4 py-3 bg-bg-primary rounded-lg hover:bg-accent-purple hover:text-white transition-colors font-medium border border-divider-light hover:border-accent-purple"
+                          className="px-4 py-3 bg-bg-primary rounded-lg hover:bg-accent-gold hover:text-white transition-colors font-medium border border-divider-light hover:border-accent-gold"
                         >
                           {option.label}
                         </button>
@@ -518,14 +461,14 @@ const CalculatorModal = ({ isOpen, onClose }) => {
 
               {/* Selected Zones List */}
               {selectedZones.length > 0 && (
-                <div className="mb-6 p-4 bg-accent-purple/10 border border-accent-purple/30 rounded-lg">
+                <div className="mb-6 p-4 bg-accent-gold/10 border border-accent-gold/30 rounded-lg">
                   <p className="text-sm font-medium mb-2">Ausgewählte Körperstellen ({selectedZones.length}):</p>
                   <div className="flex flex-wrap gap-2">
                     {selectedZones.map((zone) => (
                       <span
                         key={zone}
                         onClick={() => handleZoneClick(zone)}
-                        className="px-3 py-1 bg-accent-purple text-white text-xs rounded-full cursor-pointer hover:bg-accent-purple/80 transition-colors flex items-center gap-1"
+                        className="px-3 py-1 bg-accent-gold text-white text-xs rounded-full cursor-pointer hover:bg-accent-gold/80 transition-colors flex items-center gap-1"
                       >
                         {zone.replace(/_/g, ' ')}
                         <X size={12} />
@@ -537,7 +480,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
 
               <button
                 onClick={handleContinueFromStep1}
-                className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+                className="w-full py-3 bg-cta text-dana-dark rounded-lg font-semibold hover:bg-cta-hover transition-colors"
               >
                 Weiter
               </button>
@@ -549,7 +492,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
             <div className="space-y-6">
               <h3 className="text-xl font-semibold">Lade 2 Fotos der zu tattoowierenden Stelle hoch</h3>
               <p className="text-gray-400">
-                Dana benötigt diese, um Proportionen und Hauttyp einzuschätzen
+                Diese Fotos helfen bei der Einschätzung von Proportionen und Hauttyp
               </p>
 
                 <div className="grid grid-cols-2 gap-4">
@@ -567,7 +510,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                           <img
                             src={bodyImagePreviews[index]}
                             alt={`Body preview ${index + 1}`}
-                            className="w-full h-40 object-cover rounded-lg border-2 border-accent-purple"
+                            className="w-full h-40 object-cover rounded-lg border-2 border-accent-gold"
                           />
                           <button
                             type="button"
@@ -583,7 +526,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                       ) : (
                         <label
                           htmlFor={`body-image-${index}`}
-                          className="flex flex-col items-center justify-center gap-2 w-full h-40 bg-bg-primary rounded-lg border-2 border-dashed border-divider-light hover:border-accent-purple cursor-pointer transition-colors"
+                          className="flex flex-col items-center justify-center gap-2 w-full h-40 bg-bg-primary rounded-lg border-2 border-dashed border-divider-light hover:border-accent-gold cursor-pointer transition-colors"
                         >
                           <Upload size={24} className="text-gray-400" />
                           <span className="text-sm text-gray-400">Bild {index + 1} hochladen</span>
@@ -601,7 +544,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
 
               <button
                 onClick={handleContinueFromStep2}
-                className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+                className="w-full py-3 bg-cta text-dana-dark rounded-lg font-semibold hover:bg-cta-hover transition-colors"
               >
                 Weiter
               </button>
@@ -620,8 +563,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                     onClick={() => setSelectedStyle(style.value)}
                     className={`p-4 rounded-lg border-2 transition-all hover:scale-105 ${
                       selectedStyle === style.value
-                        ? 'border-accent-purple bg-accent-purple/10'
-                        : 'border-divider-light bg-bg-primary hover:border-accent-purple'
+                        ? 'border-accent-gold bg-accent-gold/10'
+                        : 'border-divider-light bg-bg-primary hover:border-accent-gold'
                     }`}
                   >
                     <div className="aspect-square bg-bg-primary rounded-lg mb-3 flex items-center justify-center">
@@ -635,7 +578,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
 
               <button
                 onClick={handleContinueFromStep3}
-                className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+                className="w-full py-3 bg-cta text-dana-dark rounded-lg font-semibold hover:bg-cta-hover transition-colors"
               >
                 Weiter
               </button>
@@ -662,8 +605,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                       onClick={() => setSelectedColor(color.value)}
                       className={`p-6 rounded-lg border-2 transition-all hover:scale-105 ${
                         selectedColor === color.value
-                          ? 'border-accent-purple bg-accent-purple/10'
-                          : 'border-divider-light bg-bg-primary hover:border-accent-purple'
+                          ? 'border-accent-gold bg-accent-gold/10'
+                          : 'border-divider-light bg-bg-primary hover:border-accent-gold'
                       }`}
                     >
                       <p className="font-semibold text-center text-lg">{color.label}</p>
@@ -674,7 +617,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
 
               <button
                 onClick={handleContinueFromStep4}
-                className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+                className="w-full py-3 bg-cta text-dana-dark rounded-lg font-semibold hover:bg-cta-hover transition-colors"
               >
                 Weiter
               </button>
@@ -695,9 +638,9 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                   Beschreibe deine Idee so detailliert wie möglich (Motiv, Stil, besondere Wünsche)
                 </p>
                 <textarea
-                  {...register('description', { required: 'Beschreibung ist erforderlich' })}
+                  {...register('description')}
                   rows={5}
-                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none resize-none transition-colors"
+                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none resize-none transition-colors"
                   placeholder="z.B. Ich möchte eine realistische Rose mit feinen Details..."
                   onChange={() => setDescriptionError('')}
                 />
@@ -720,8 +663,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                     onClick={() => setHasReferenceImages(true)}
                     className={`flex-1 py-3 px-6 rounded-lg border-2 font-semibold transition-all ${
                       hasReferenceImages === true
-                        ? 'border-accent-purple bg-accent-purple/10'
-                        : 'border-divider-light bg-bg-primary hover:border-accent-purple'
+                        ? 'border-accent-gold bg-accent-gold/10'
+                        : 'border-divider-light bg-bg-primary hover:border-accent-gold'
                     }`}
                   >
                     JA
@@ -731,8 +674,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                     onClick={() => setHasReferenceImages(false)}
                     className={`flex-1 py-3 px-6 rounded-lg border-2 font-semibold transition-all ${
                       hasReferenceImages === false
-                        ? 'border-accent-purple bg-accent-purple/10'
-                        : 'border-divider-light bg-bg-primary hover:border-accent-purple'
+                        ? 'border-accent-gold bg-accent-gold/10'
+                        : 'border-divider-light bg-bg-primary hover:border-accent-gold'
                     }`}
                   >
                     NEIN
@@ -761,7 +704,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                           <img
                             src={inspirationImagePreviews[index]}
                             alt={`Inspiration preview ${index + 1}`}
-                            className="w-full h-32 object-cover rounded-lg border-2 border-accent-purple"
+                            className="w-full h-32 object-cover rounded-lg border-2 border-accent-gold"
                           />
                           <button
                             type="button"
@@ -777,7 +720,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                       ) : (
                         <label
                           htmlFor={`inspiration-image-${index}`}
-                          className="flex flex-col items-center justify-center gap-2 w-full h-32 bg-bg-primary rounded-lg border-2 border-dashed border-divider-light hover:border-accent-purple cursor-pointer transition-colors"
+                          className="flex flex-col items-center justify-center gap-2 w-full h-32 bg-bg-primary rounded-lg border-2 border-dashed border-divider-light hover:border-accent-gold cursor-pointer transition-colors"
                         >
                           <Upload size={20} className="text-gray-400" />
                           <span className="text-xs text-gray-400">Bild {index + 1}</span>
@@ -791,7 +734,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
 
               <button
                 onClick={handleContinueFromStep5}
-                className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+                className="w-full py-3 bg-cta text-dana-dark rounded-lg font-semibold hover:bg-cta-hover transition-colors"
               >
                 Weiter
               </button>
@@ -811,22 +754,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                 </label>
                 <input
                   type="text"
-                  {...register('name', { 
-                    required: 'Name ist erforderlich',
-                    minLength: {
-                      value: 2,
-                      message: 'Name muss mindestens 2 Zeichen lang sein'
-                    },
-                    maxLength: {
-                      value: 50,
-                      message: 'Name darf maximal 50 Zeichen lang sein'
-                    },
-                    pattern: {
-                      value: /^[a-zA-ZäöüÄÖÜß\s\-]+$/,
-                      message: 'Name darf nur Buchstaben, Leerzeichen und Bindestriche enthalten'
-                    }
-                  })}
-                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none transition-colors"
+                  {...register('name')}
+                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none transition-colors"
                   placeholder="Dein Name"
                 />
                 {errors.name && (
@@ -844,14 +773,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                 </label>
                 <input
                   type="email"
-                  {...register('email', {
-                    required: 'E-Mail ist erforderlich',
-                    pattern: {
-                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                      message: 'Ungültige E-Mail-Adresse'
-                    }
-                  })}
-                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none transition-colors"
+                  {...register('email')}
+                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none transition-colors"
                   placeholder="deine@email.de"
                 />
                 {errors.email && (
@@ -869,17 +792,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                 </label>
                 <input
                   type="tel"
-                  {...register('phone', { 
-                    required: 'Telefonnummer ist erforderlich',
-                    validate: (value) => {
-                      // Remove spaces, dashes, parentheses for validation
-                      const cleaned = value.replace(/[\s\-\(\)]/g, '')
-                      // Check if it starts with + or 0 and has 10-15 digits
-                      const isValid = /^(\+|0)\d{9,14}$/.test(cleaned)
-                      return isValid || 'Bitte gib eine gültige Telefonnummer ein (z.B. +49151234567 oder 0151234567)'
-                    }
-                  })}
-                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none transition-colors"
+                  {...register('phone')}
+                  className="w-full px-4 py-3 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none transition-colors"
                   placeholder="+49 123 456789"
                 />
                 {errors.phone && (
@@ -900,8 +814,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                     <input
                       type="radio"
                       value="yes"
-                      {...register('hasExistingTattoo', { required: 'Bitte wähle eine Option' })}
-                      className="w-4 h-4 text-accent-purple focus:ring-accent-purple"
+                      {...register('hasExistingTattoo')}
+                      className="w-4 h-4 text-accent-gold focus:ring-accent-gold"
                     />
                     <span>Ja</span>
                   </label>
@@ -909,8 +823,8 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                     <input
                       type="radio"
                       value="no"
-                      {...register('hasExistingTattoo', { required: 'Bitte wähle eine Option' })}
-                      className="w-4 h-4 text-accent-purple focus:ring-accent-purple"
+                      {...register('hasExistingTattoo')}
+                      className="w-4 h-4 text-accent-gold focus:ring-accent-gold"
                     />
                     <span>Nein</span>
                   </label>
@@ -930,7 +844,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                 className={`w-full py-3 rounded-lg font-semibold transition-colors ${
                   isSubmitting || submitStatus === 'success'
                     ? 'bg-accent-gray cursor-not-allowed'
-                    : 'bg-cta text-white hover:bg-cta-hover'
+                    : 'bg-cta text-dana-dark hover:bg-cta-hover'
                 }`}
               >
                 {isSubmitting ? 'Wird gesendet...' : 'Absenden'}
@@ -945,7 +859,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                 <div className="w-20 h-20 mx-auto mb-4 bg-green-500/20 rounded-full flex items-center justify-center">
                   <Check size={40} className="text-green-500" />
                 </div>
-                <h3 className="text-2xl font-bold text-accent-purple mb-4">
+                <h3 className="text-2xl font-bold text-accent-gold mb-4">
                   Anfrage erfolgreich versendet!
                 </h3>
               </div>
@@ -957,7 +871,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
                     <span className="text-2xl">📧</span>
                     <div className="text-left flex-1">
                       <p className="text-text-body font-medium">
-                        Dana meldet sich innerhalb von 12 Stunden mit einem exakten Preis.
+                        Du erhältst innerhalb von 12 Stunden eine Antwort mit einem exakten Preis.
                       </p>
                     </div>
                   </div>
@@ -966,7 +880,7 @@ const CalculatorModal = ({ isOpen, onClose }) => {
 
               <button
                 onClick={handleClose}
-                className="w-full py-3 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+                className="w-full py-3 bg-cta text-dana-dark rounded-lg font-semibold hover:bg-cta-hover transition-colors"
               >
                 Modal schließen
               </button>

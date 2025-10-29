@@ -81,7 +81,7 @@ const InstagramSection = () => {
     <section className="container-custom mt-12">
       <Card>
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-accent-purple">Dana auf Instagram</h2>
+          <h2 className="text-accent-gold">Folge mir auf Instagram</h2>
           <a 
             href="https://instagram.com" 
             target="_blank" 
@@ -89,7 +89,7 @@ const InstagramSection = () => {
             className="flex items-center gap-2 text-text-body hover:text-link-hover transition-colors"
           >
             <Instagram size={20} />
-            <span>@danaink_</span>
+            <span>@dein_handle</span>
           </a>
         </div>
         

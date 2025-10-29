@@ -54,7 +54,7 @@ const DrawingCanvas = ({ imageUrl, imageIndex, totalImages, onComplete, onClose 
       // Configure drawing brush
       canvas.freeDrawingBrush = new PencilBrush(canvas)
       canvas.freeDrawingBrush.width = 5
-      canvas.freeDrawingBrush.color = '#8b5cf6' // accent-purple
+      canvas.freeDrawingBrush.color = '#8b5cf6' // accent-gold
       
       // Scale image to fit canvas perfectly
       const scaleX = canvasWidth / img.width

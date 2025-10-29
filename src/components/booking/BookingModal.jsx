@@ -60,7 +60,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
         {/* Header */}
         <div className="sticky top-0 bg-bg-secondary border-b border-divider-light p-6 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-accent-purple">Termin buchen</h2>
+            <h2 className="text-2xl font-bold text-accent-gold">Termin buchen</h2>
             <p className="text-text-body-2 mt-1">
               {selectedDate && format(selectedDate, 'EEEE, dd. MMMM yyyy', { locale: de })}
             </p>
@@ -83,8 +83,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
               </label>
               <input
                 type="text"
-                {...register('vorname', { required: 'Vorname ist erforderlich' })}
-                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+                {...register('vorname')}
+                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none"
               />
               {errors.vorname && (
                 <p className="text-red-400 text-sm mt-1">{errors.vorname.message}</p>
@@ -96,8 +96,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
               </label>
               <input
                 type="text"
-                {...register('nachname', { required: 'Nachname ist erforderlich' })}
-                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+                {...register('nachname')}
+                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none"
               />
               {errors.nachname && (
                 <p className="text-red-400 text-sm mt-1">{errors.nachname.message}</p>
@@ -124,7 +124,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
                   return actualAge >= 18 || 'Du musst mindestens 18 Jahre alt sein'
                 }
               })}
-              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none"
             />
             {errors.birthDate && (
               <p className="text-red-400 text-sm mt-1">{errors.birthDate.message}</p>
@@ -139,8 +139,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
               </label>
               <input
                 type="tel"
-                {...register('telefon', { required: 'Telefonnummer ist erforderlich' })}
-                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+                {...register('telefon')}
+                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none"
               />
               {errors.telefon && (
                 <p className="text-red-400 text-sm mt-1">{errors.telefon.message}</p>
@@ -159,7 +159,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
                     message: 'Ungültige E-Mail-Adresse'
                   }
                 })}
-                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+                className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none"
               />
               {errors.email && (
                 <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>
@@ -173,8 +173,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
               Gewünschte Uhrzeit *
             </label>
             <select
-              {...register('selectedTime', { required: 'Uhrzeit ist erforderlich' })}
-              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+              {...register('selectedTime')}
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none"
             >
               <option value="">Bitte wählen...</option>
               <option value="10:00">10:00</option>
@@ -198,8 +198,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
             </label>
             <input
               type="text"
-              {...register('tattooStil', { required: 'Tattoo-Stil ist erforderlich' })}
-              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+              {...register('tattooStil')}
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none"
               placeholder="z.B. Realistisch, Traditional, Watercolor..."
             />
             {errors.tattooStil && (
@@ -217,8 +217,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
                 <input
                   type="radio"
                   value="true"
-                  {...register('color', { required: 'Bitte wähle eine Option' })}
-                  className="mr-2 text-accent-purple"
+                  {...register('color')}
+                  className="mr-2 text-accent-gold"
                 />
                 <span>Farbig</span>
               </label>
@@ -226,8 +226,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
                 <input
                   type="radio"
                   value="false"
-                  {...register('color', { required: 'Bitte wähle eine Option' })}
-                  className="mr-2 text-accent-purple"
+                  {...register('color')}
+                  className="mr-2 text-accent-gold"
                 />
                 <span>Schwarz-Weiß</span>
               </label>
@@ -243,8 +243,8 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
               Geschätzte Dauer *
             </label>
             <select
-              {...register('duration', { required: 'Dauer ist erforderlich' })}
-              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-purple focus:outline-none"
+              {...register('duration')}
+              className="w-full px-4 py-2 bg-bg-primary rounded-lg border border-divider-light focus:border-accent-gold focus:outline-none"
             >
               <option value="">Bitte wählen...</option>
               <option value="1">1 Stunde</option>
@@ -284,7 +284,7 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
             className={`w-full py-3 rounded-lg font-semibold transition-colors ${
               isSubmitting || submitStatus === 'success'
                 ? 'bg-accent-gray cursor-not-allowed'
-                : 'bg-cta text-white hover:bg-cta-hover'
+                : 'bg-cta text-dana-dark hover:bg-cta-hover'
             }`}
           >
             {isSubmitting ? 'Wird gesendet...' : 'Termin buchen'}

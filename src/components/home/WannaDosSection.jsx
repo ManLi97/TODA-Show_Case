@@ -27,7 +27,7 @@ const WannaDosSection = () => {
   return (
     <section className="container-custom mt-12">
       <Card>
-        <h2 className="text-accent-purple mb-8">Wanna Dos</h2>
+        <h2 className="text-accent-gold mb-8">Wanna Dos</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           {wannaDosItems.map((item) => (
@@ -45,7 +45,7 @@ const WannaDosSection = () => {
               />
               
               {/* Overlay on hover */}
-              <div className="absolute inset-0 bg-accent-purple/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center">
+              <div className="absolute inset-0 bg-accent-gold/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center">
                 <span className="text-bg-primary font-semibold">{item.title}</span>
               </div>
             </button>
@@ -69,7 +69,7 @@ const WannaDosSection = () => {
             {/* Close Button */}
             <button
               onClick={() => setSelected(null)}
-              className="absolute -top-12 right-0 text-white hover:text-accent-purple transition-colors"
+              className="absolute -top-12 right-0 text-white hover:text-accent-gold transition-colors"
               aria-label="Schließen"
             >
               ×
@@ -86,7 +86,7 @@ const WannaDosSection = () => {
               </div>
               {/* Caption */}
               <div className="mt-4 text-center">
-                <h3 className="text-2xl font-bold text-accent-purple mb-1">{selected.title}</h3>
+                <h3 className="text-2xl font-bold text-accent-gold mb-1">{selected.title}</h3>
               </div>
             </div>
           </div>

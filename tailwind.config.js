@@ -24,16 +24,18 @@ export default {
         'text-body-2'  : '#9ca3af',
         'text-heading' : '#ffffff',
         'link'         : '#d1d5db',
-        'link-hover'   : '#c084fc',
+        'link-hover'   : '#D4AF37',
 
         // CTA
-        'cta'          : '#9333ea',
-        'cta-hover'    : '#7e22ce',
-        'cta-border'   : '#a855f7',
+        'cta'          : '#D4AF37',
+        'cta-hover'    : '#F5E6D3',
+        'cta-border'   : '#D4AF37',
 
         // Accent group
         'accent-purple'  : '#a855f7',
         'accent-purple2' : '#c084fc',
+        'accent-gold'    : '#D4AF37',
+        'accent-gold-hover' : '#F5E6D3',
         'accent-teal'    : '#2dd4bf',
         'accent-green'   : '#4ade80',
         'accent-green2'  : '#22c55e',
@@ -52,13 +54,13 @@ export default {
       },
       backgroundImage: {
         'spotify-gradient': 'linear-gradient(to right, #111827, rgb(20 83 45 / 0.3))',
-        'featured-gradient': 'linear-gradient(to right, #111827, #581c87)',
+        'featured-gradient': 'linear-gradient(to right, #111827, #D4AF37)',
         'featured-overlay': 'linear-gradient(to top, #000000, rgb(0 0 0 / 0.8), transparent)',
-        'modal-header': 'linear-gradient(to right, #581c87, #6b21a8)',
+        'modal-header': 'linear-gradient(to right, #D4AF37, #F5E6D3)',
       },
       boxShadow: {
-        'btn-cta': '0 0 0 2px #a855f7',
-        'card-accent': '0 4px 10px 0 rgb(168 85 247 / 0.15)',
+        'btn-cta': '0 0 0 2px #D4AF37',
+        'card-accent': '0 4px 10px 0 rgb(212 175 55 / 0.15)',
       },
       fontFamily: {
         'sans': ['Inter', 'system-ui', 'sans-serif'],

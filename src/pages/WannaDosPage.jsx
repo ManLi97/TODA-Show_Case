@@ -95,7 +95,7 @@ const WannaDosPage = () => {
     <div className="container-custom py-8">
       {/* Page Header (Hero Section) */}
       <div className="mb-8">
-        <h1 className="text-accent-purple mb-2">Wanna Dos</h1>
+        <h1 className="text-accent-gold mb-2">Wanna Dos</h1>
         <p className="text-xl text-text-body">Meine Tattoos, die ich gerne stechen möchte</p>
       </div>
       
@@ -124,7 +124,7 @@ const WannaDosPage = () => {
                 />
                 
                 {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-accent-purple/0 group-hover:bg-accent-purple/90 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-accent-gold/0 group-hover:bg-accent-gold/90 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
                   <div className="text-center text-bg-primary transform scale-95 group-hover:scale-100 transition-transform">
                     <ZoomIn size={32} className="mx-auto mb-2" />
                     <h3 className="font-bold text-lg">{item.title}</h3>
@@ -146,7 +146,7 @@ const WannaDosPage = () => {
             {/* Close Button */}
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute -top-12 right-0 text-white hover:text-accent-purple transition-colors"
+              className="absolute -top-12 right-0 text-white hover:text-accent-gold transition-colors"
               aria-label="Schließen"
             >
               <X size={32} />
@@ -167,7 +167,7 @@ const WannaDosPage = () => {
               {/* Button Below Image */}
               <div className="mt-6 text-center">
                 <button
-                  className="bg-cta text-white px-8 py-3 rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+                  className="bg-cta text-dana-dark px-8 py-3 rounded-lg font-semibold hover:bg-cta-hover transition-colors"
                   // TODO: Future functionality
                   // When clicked: Open Preiskalkulator Modal
                   // Pass this Wanna Do's ID as reference image to inquiry form

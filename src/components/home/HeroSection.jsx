@@ -7,7 +7,7 @@ const HeroSection = () => {
         {/* Background Image */}
         <img
           src="https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/hero+image_dana_website.jpg"
-          alt="Dana im Tattoo Studio Deutschland"
+          alt="Tattoo Artist im Studio"
           className="absolute inset-0 w-full h-full object-cover rounded-2xl"
         />
         {/* Background Image Placeholder */}
@@ -18,19 +18,19 @@ const HeroSection = () => {
         <div className="relative z-10 h-full min-h-[500px] md:min-h-[600px] flex flex-col justify-end items-end pb-12">
           <div className="max-w-2xl text-right">
             <h1 className="text-white mb-6">
-              Dein Tattoo von Dana - <br />
-              <span className="text-accent-purple">Genauso wie Du es dir vorstellst</span>
+              Dein Tattoo von [Dein Name] - <br />
+              <span className="text-accent-gold">Genauso wie Du es dir vorstellst</span>
             </h1>
             
             <div className="flex flex-wrap gap-4 mb-8 justify-end">
-              <span className="bg-accent-purple/20 text-accent-purple px-4 py-2 rounded-lg font-medium">
-                Hygiene
+              <span className="bg-accent-gold/20 text-accent-gold px-4 py-2 rounded-lg font-medium">
+                [Dein Stil]
               </span>
-              <span className="bg-accent-purple/20 text-accent-purple px-4 py-2 rounded-lg font-medium">
-                Kundenorientiert
+              <span className="bg-accent-gold/20 text-accent-gold px-4 py-2 rounded-lg font-medium">
+                [Deine Werte]
               </span>
-              <span className="bg-accent-purple/20 text-accent-purple px-4 py-2 rounded-lg font-medium">
-                Nachsorge
+              <span className="bg-accent-gold/20 text-accent-gold px-4 py-2 rounded-lg font-medium">
+                [Dein USP]
               </span>
             </div>
             

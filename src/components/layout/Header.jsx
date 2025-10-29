@@ -47,11 +47,11 @@ const Header = () => {
             onClick={handleLogoClick}
             className="flex items-center cursor-pointer"
           >
-            <img
-              src="https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/LOGO-purple_dana_ink_tattoo.png"
-              alt="Dana Ink Logo"
-              className="h-14 md:h-20 lg:h-24 w-auto"
-            />
+            <div className="h-14 md:h-20 lg:h-24 flex items-center">
+              <span className="text-2xl md:text-3xl lg:text-4xl font-bold text-accent-gold">
+                [DEIN LOGO]
+              </span>
+            </div>
           </a>
           
           {/* Desktop Navigation */}

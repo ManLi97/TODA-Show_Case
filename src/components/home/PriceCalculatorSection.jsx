@@ -13,8 +13,8 @@ const PriceCalculatorSection = () => {
       <section id="preiskalkulator" className="container-custom mt-12">
         <Card className="bg-bg-secondary/50 border-2 border-divider-light">
           <div className="text-center py-12">
-            <Calculator size={48} className="mx-auto mb-4 text-accent-purple" />
-            <h2 className="text-accent-purple mb-6">Preiskalkulator - Was kostet mein Tattoo?</h2>
+            <Calculator size={48} className="mx-auto mb-4 text-accent-gold" />
+            <h2 className="text-accent-gold mb-6">Preiskalkulator - Was kostet mein Tattoo?</h2>
             <p className="text-gray-400 max-w-2xl mx-auto mb-8">
               Finde heraus, was dein Wunsch-Tattoo kostet. Wähle deinen Einstieg:
             </p>
@@ -30,7 +30,7 @@ const PriceCalculatorSection = () => {
               
               <button
                 onClick={() => setIsCalculatorModalOpen(true)}
-                className="flex items-center justify-center gap-3 px-6 py-4 bg-cta text-white rounded-lg font-semibold hover:bg-cta-hover transition-colors border border-cta-border shadow-btn-cta"
+                className="flex items-center justify-center gap-3 px-6 py-4 bg-cta text-dana-dark rounded-lg font-semibold hover:bg-cta-hover transition-colors border border-cta-border shadow-btn-cta"
               >
                 <Calculator size={24} />
                 Mein Tattoo kalkulieren lassen

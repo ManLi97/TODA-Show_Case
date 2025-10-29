@@ -5,42 +5,42 @@ import Button from '../common/Button'
 const GallerySection = () => {
   const [selected, setSelected] = useState(null)
 
-  // Gallery preview images
+  // Gallery preview images - Stock photos
   const galleryItems = [
     {
       id: 1,
-      src: "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_9397.JPG",
-      title: "Tattoo Preview",
+      src: "https://i.ibb.co/5XbMBdm5/pexels-photo-1461816.jpg",
+      title: "Tattoo Beispiel",
       category: "Tattoo",
     },
     {
       id: 2,
-      src: "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_9850.JPG",
-      title: "Tattoo Preview",
+      src: "https://i.ibb.co/27Rx6jth/pexels-photo-2183131.jpg",
+      title: "Tattoo Beispiel",
       category: "Tattoo",
     },
     {
       id: 3,
-      src: "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_1201.JPG",
-      title: "Tattoo Preview",
+      src: "https://i.ibb.co/m56vdnDj/Tattoo-by-Joe-Murphy-joe-murphy-tattoo.webp",
+      title: "Tattoo Beispiel",
       category: "Tattoo",
     },
     {
       id: 4,
-      src: "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/nina_ohr_tattoo.jpg",
-      title: "Tattoo Preview",
+      src: "https://i.ibb.co/PZhjG9fw/Collaboration-Sergey-Shanko-Natasha-Animal-sergey-shanko-animal-tattooer.webp",
+      title: "Tattoo Beispiel",
       category: "Tattoo",
     },
     {
       id: 5,
-      src: "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/IMG_2788.JPG",
-      title: "Tattoo Preview",
+      src: "https://i.ibb.co/21QKXmyB/Tattoo-by-Oozy-oozy-tattoo.webp",
+      title: "Tattoo Beispiel",
       category: "Tattoo",
     },
     {
       id: 6,
-      src: "https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/B4FBBBD2-6499-4872-A790-2EC34218AC0D.JPG",
-      title: "Tattoo Preview",
+      src: "https://i.ibb.co/tPb8qP9s/close-up-of-neck-tattoo-on-man-against-colored-background-MASF19826.jpg",
+      title: "Tattoo Beispiel",
       category: "Tattoo",
     },
   ]
@@ -48,7 +48,7 @@ const GallerySection = () => {
   return (
     <section id="galerie" className="container-custom mt-12">
       <Card>
-        <h2 className="text-accent-purple mb-8">Galerie</h2>
+        <h2 className="text-accent-gold mb-8">Galerie</h2>
         
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
           {galleryItems.map((item) => (
@@ -66,7 +66,7 @@ const GallerySection = () => {
               />
               
               {/* Overlay on hover */}
-              <div className="absolute inset-0 bg-accent-purple/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center">
+              <div className="absolute inset-0 bg-accent-gold/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center">
                 <span className="text-bg-primary font-semibold">{item.title}</span>
                 <span className="text-bg-primary/70 text-sm">{item.category}</span>
               </div>
@@ -91,7 +91,7 @@ const GallerySection = () => {
             {/* Close Button */}
             <button
               onClick={() => setSelected(null)}
-              className="absolute -top-12 right-0 text-white hover:text-accent-purple transition-colors"
+              className="absolute -top-12 right-0 text-white hover:text-accent-gold transition-colors"
               aria-label="Schließen"
             >
               ×
@@ -108,7 +108,7 @@ const GallerySection = () => {
               </div>
               {/* Caption */}
               <div className="mt-4 text-center">
-                <h3 className="text-2xl font-bold text-accent-purple mb-1">{selected.title}</h3>
+                <h3 className="text-2xl font-bold text-accent-gold mb-1">{selected.title}</h3>
                 <p className="text-text-body">{selected.category}</p>
               </div>
             </div>

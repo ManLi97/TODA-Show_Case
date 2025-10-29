@@ -38,9 +38,9 @@ const GalleryPage = () => {
   // Categories
   const categories = [
     { id: 'alle', name: 'Alle Arbeiten' },
-    { id: 'ear-face-hand', name: 'Ear/Face/Hand' },
-    { id: 'ornamental', name: 'Ornamental' },
-    { id: 'dotwork', name: 'Dotwork' },
+    { id: 'stil1', name: '[Stil/Thema 1]' },
+    { id: 'stil2', name: '[Stil/Thema 2]' },
+    { id: 'stil3', name: '[Stil/Thema 3]' },
     { id: 'sonstiges', name: 'Sonstiges' },
   ]
   
@@ -49,124 +49,58 @@ const GalleryPage = () => {
    * Füge neue Objekte in der jeweiligen Kategorie-Konstante hinzu.
    * ----------------------------------------------------------------*/
 
-  // Ear / Face / Hand – max 10 Bilder
-  const earFaceHand = [
+  // Stock Photo Gallery - Distributed across categories
+  const stil1 = [
     {
       id: 1,
-      title: 'Ohr Tattoo',
-      description: 'Fineline/Dotwork Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/top6highlights/nina_ohr_tattoo.jpg',
+      title: 'Tattoo Beispiel 1',
+      description: 'Stock Photo',
+      image: 'https://i.ibb.co/5XbMBdm5/pexels-photo-1461816.jpg',
     },
     {
       id: 2,
-      title: 'Gesichts Tattoo',
-      description: 'Mandala Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large1.jpg',
+      title: 'Tattoo Beispiel 2',
+      description: 'Stock Photo',
+      image: 'https://i.ibb.co/27Rx6jth/pexels-photo-2183131.jpg',
     },
+  ]
+  
+  const stil2 = [
     {
       id: 3,
-      title: 'Hand Tattoo',
-      description: 'Ornamental Hand Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/1.jpg',
+      title: 'Tattoo Beispiel 3',
+      description: 'Stock Photo',
+      image: 'https://i.ibb.co/m56vdnDj/Tattoo-by-Joe-Murphy-joe-murphy-tattoo.webp',
     },
     {
       id: 4,
-      title: 'Gesichts Tattoo',
-      description: 'Mandala Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large2.jpg',
-    },
-    {
-      id: 5,
-      title: 'Gesichts Tattoo',
-      description: 'Ornamental Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/5.jpg',
-    },
-    {
-      id: 6,
-      title: 'Gesichts Tattoo',
-      description: 'Mandala Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/4.jpg',
-    },
-    {
-      id: 7,
-      title: 'Ohr Tattoo',
-      description: 'Fineline/Dotwork Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large3.jpg',
-    },
-    {
-      id: 8,
-      title: 'Gesichts Tattoo',
-      description: 'Mandala Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/2.jpg',
-    },
-    {
-      id: 9,
-      title: 'Hand Tattoo',
-      description: 'Ornamental Finger Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/3.jpg',
-    },
-    {
-      id: 10,
-      title: 'Ohr Tattoo',
-      description: 'Fineline/Dotwork Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large4.jpg',
-    },
-    {
-      id: 11,
-      title: 'Ohr Tattoo',
-      description: 'Dotwork Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/6.jpg',
-    },
-    {
-      id: 12,
-      title: 'Hand Tattoo',
-      description: 'Fineline Tattoo',
-      image:
-        'https://harvestflowclients.s3.eu-north-1.amazonaws.com/dana_tattoo_business/galerie_page/ear_face_hand/large11.jpg',
-    },
-    // …weitere Ear/Face/Hand Bilder hier einfügen
-  ]
-  
-  const ornamental = [
-    {
-      id: 101,
-      title: 'Ornamentaler Sleeve',
-      description: 'Ornamentaler Arm Sleeve',
-    },
-    {
-      id: 102,
-      title: 'Blumen Ornament',
-      description: 'Floral Ornament',
+      title: 'Tattoo Beispiel 4',
+      description: 'Stock Photo',
+      image: 'https://i.ibb.co/PZhjG9fw/Collaboration-Sergey-Shanko-Natasha-Animal-sergey-shanko-animal-tattooer.webp',
     },
   ]
 
-  const dotwork = [
+  const stil3 = [
     {
-      id: 201,
-      title: 'Dotwork Schädel',
-      description: 'Dotwork Totenkopf',
-    },
-    {
-      id: 202,
-      title: 'Geometrisches Dotwork',
-      description: 'Geometrisches Muster in Dotwork',
+      id: 5,
+      title: 'Tattoo Beispiel 5',
+      description: 'Stock Photo',
+      image: 'https://i.ibb.co/21QKXmyB/Tattoo-by-Oozy-oozy-tattoo.webp',
     },
   ]
 
   const sonstiges = [
     {
-      id: 301,
+      id: 6,
+      title: 'Tattoo Beispiel 6',
+      description: 'Stock Photo',
+      image: 'https://i.ibb.co/tPb8qP9s/close-up-of-neck-tattoo-on-man-against-colored-background-MASF19826.jpg',
+    },
+  ]
+
+  const empty = [
+    {
+      id: 999,
       title: 'Freestyle Tattoo',
       description: 'Individuelles Freestyle Design',
     },
@@ -179,9 +113,9 @@ const GalleryPage = () => {
 
   // Gesamt-Array inkl. category-Feld erzeugen
   const galleryItems = [
-    ...earFaceHand.map((i) => ({ ...i, category: 'ear-face-hand' })),
-    ...ornamental.map((i) => ({ ...i, category: 'ornamental' })),
-    ...dotwork.map((i) => ({ ...i, category: 'dotwork' })),
+    ...stil1.map((i) => ({ ...i, category: 'stil1' })),
+    ...stil2.map((i) => ({ ...i, category: 'stil2' })),
+    ...stil3.map((i) => ({ ...i, category: 'stil3' })),
     ...sonstiges.map((i) => ({ ...i, category: 'sonstiges' })),
   ]
   
@@ -205,7 +139,7 @@ const GalleryPage = () => {
     <div className="container-custom py-8">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-accent-purple mb-2">Galerie</h1>
+        <h1 className="text-accent-gold mb-2">Galerie</h1>
         <p className="text-xl text-text-body">Entdecke meine Tattoo-Kunstwerke</p>
       </div>
       
@@ -223,7 +157,7 @@ const GalleryPage = () => {
                 }}
                 className={`px-4 py-2 rounded-lg transition-all ${
                   selectedCategory === cat.id
-                    ? 'bg-accent-purple text-text-heading font-semibold'
+                    ? 'bg-accent-gold text-text-heading font-semibold'
                     : 'bg-bg-primary text-text-body hover:bg-bg-secondary'
                 }`}
               >
@@ -238,7 +172,7 @@ const GalleryPage = () => {
               onClick={() => setViewMode('grid')}
               className={`p-2 rounded-lg transition-all ${
                 viewMode === 'grid'
-                  ? 'bg-accent-purple text-text-heading'
+                  ? 'bg-accent-gold text-text-heading'
                   : 'bg-bg-primary text-text-body hover:bg-bg-secondary'
               }`}
               aria-label="Grid Ansicht"
@@ -249,7 +183,7 @@ const GalleryPage = () => {
               onClick={() => setViewMode('carousel')}
               className={`p-2 rounded-lg transition-all ${
                 viewMode === 'carousel'
-                  ? 'bg-accent-purple text-text-heading'
+                  ? 'bg-accent-gold text-text-heading'
                   : 'bg-bg-primary text-text-body hover:bg-bg-secondary'
               }`}
               aria-label="Carousel Ansicht"
@@ -298,7 +232,7 @@ const GalleryPage = () => {
                   )}
                   
                   {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-accent-purple/0 group-hover:bg-accent-purple/90 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <div className="absolute inset-0 bg-accent-gold/0 group-hover:bg-accent-gold/90 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
                     <div className="text-center text-bg-primary transform scale-95 group-hover:scale-100 transition-transform">
                       <ZoomIn size={32} className="mx-auto mb-2" />
                       <h3 className="font-bold text-lg">{item.title}</h3>
@@ -318,7 +252,7 @@ const GalleryPage = () => {
             {/* Previous Button */}
             <button
               onClick={prevImage}
-              className="absolute left-4 z-10 p-3 bg-bg-primary/80 hover:bg-accent-purple hover:text-text-heading rounded-full transition-all"
+              className="absolute left-4 z-10 p-3 bg-bg-primary/80 hover:bg-accent-gold hover:text-text-heading rounded-full transition-all"
               aria-label="Vorheriges Bild"
             >
               <ChevronLeft size={24} />
@@ -350,7 +284,7 @@ const GalleryPage = () => {
               
               {/* Image Info */}
               <div className="text-center mt-6">
-                <span className="text-accent-purple">
+                <span className="text-accent-gold">
                   {currentIndex + 1} / {filteredItems.length}
                 </span>
               </div>
@@ -373,7 +307,7 @@ const GalleryPage = () => {
                 key={item.id}
                 onClick={() => setCurrentIndex(index)}
                 className={`flex-shrink-0 w-20 h-20 rounded-lg bg-gradient-to-br from-bg-secondary to-bg-primary transition-all ${
-                  currentIndex === index ? 'ring-2 ring-accent-purple' : 'opacity-60 hover:opacity-100'
+                  currentIndex === index ? 'ring-2 ring-accent-gold' : 'opacity-60 hover:opacity-100'
                 }`}
               >
                 <div className="w-full h-full flex items-center justify-center text-2xl">
@@ -395,7 +329,7 @@ const GalleryPage = () => {
             {/* Close Button */}
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute -top-12 right-0 text-white hover:text-accent-purple transition-colors"
+              className="absolute -top-12 right-0 text-white hover:text-accent-gold transition-colors"
               aria-label="Schließen"
             >
               <X size={32} />
@@ -420,7 +354,7 @@ const GalleryPage = () => {
                   <div className="absolute inset-0 flex items-center justify-center text-gray-500 bg-dana-gray/20">
                     <div className="text-center">
                       <div className="text-8xl mb-4">🎨</div>
-                      <h2 className="text-3xl font-bold text-accent-purple mb-2">{selectedImage.title}</h2>
+                      <h2 className="text-3xl font-bold text-accent-gold mb-2">{selectedImage.title}</h2>
                       <p className="text-xl text-text-body">{selectedImage.description}</p>
                       <p className="text-sm text-text-body-2 mt-4">
                         Kategorie: {categories.find(c => c.id === selectedImage.category)?.name}
@@ -431,7 +365,7 @@ const GalleryPage = () => {
               </div>
               {/* Caption */}
               <div className="mt-4 text-center">
-                <h2 className="text-2xl font-bold text-accent-purple mb-1">{selectedImage.title}</h2>
+                <h2 className="text-2xl font-bold text-accent-gold mb-1">{selectedImage.title}</h2>
                 <p className="text-text-body">{selectedImage.description}</p>
                 <p className="text-sm text-text-body-2 mt-2">
                   Kategorie: {categories.find(c => c.id === selectedImage.category)?.name}
@@ -450,7 +384,7 @@ const GalleryPage = () => {
         </p>
         <button
           onClick={scrollToPriceCalculator}
-          className="inline-block bg-cta text-white px-8 py-3 rounded-lg font-semibold hover:bg-cta-hover transition-colors"
+          className="inline-block bg-cta text-dana-dark px-8 py-3 rounded-lg font-semibold hover:bg-cta-hover transition-colors"
         >
           Preis für mein Tattoo anfragen
         </button>

@@ -10,14 +10,14 @@ const ImpressumPage = () => {
   return (
     <div className="container-custom py-8">
       <Card>
-        <h1 className="text-accent-purple mb-6">Impressum</h1>
+        <h1 className="text-accent-gold mb-6">Impressum</h1>
         
         <div className="prose prose-invert max-w-none text-text-body space-y-6">
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Angaben gemäß § 5 TMG</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Angaben gemäß § 5 TMG</h2>
             <div className="bg-bg-primary p-6 rounded-lg">
               <p>
-                <strong>Dana Ink</strong><br />
+                <strong>[Dein Studio Name]</strong><br />
                 [Vor- und Nachname]<br />
                 [Straße und Hausnummer]<br />
                 [PLZ] [Ort]
@@ -26,7 +26,7 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Kontakt</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Kontakt</h2>
             <div className="bg-bg-primary p-6 rounded-lg space-y-2">
               <p>
                 <strong>Telefon:</strong> [Ihre Telefonnummer]<br />
@@ -36,7 +36,7 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Umsatzsteuer-ID</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Umsatzsteuer-ID</h2>
             <p>
               Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
               <strong>[Ihre USt-IdNr.]</strong>
@@ -48,10 +48,10 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
             <div className="bg-bg-primary p-6 rounded-lg">
               <p>
-                <strong>Dana Ink</strong><br />
+                <strong>[Dein Studio Name]</strong><br />
                 [Vor- und Nachname]<br />
                 [Straße und Hausnummer]<br />
                 [PLZ] [Ort]
@@ -60,10 +60,10 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">EU-Streitschlichtung</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">EU-Streitschlichtung</h2>
             <p>
               Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: 
-              <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" className="text-accent-purple hover:text-link-hover">
+              <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" className="text-accent-gold hover:text-link-hover">
                 https://ec.europa.eu/consumers/odr/
               </a>
             </p>
@@ -73,7 +73,7 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Verbraucherstreitbeilegung/Universalschlichtungsstelle</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Verbraucherstreitbeilegung/Universalschlichtungsstelle</h2>
             <p>
               Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer 
               Verbraucherschlichtungsstelle teilzunehmen.
@@ -81,7 +81,7 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Haftung für Inhalte</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Haftung für Inhalte</h2>
             <p>
               Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den 
               allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht 
@@ -97,7 +97,7 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Haftung für Links</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Haftung für Links</h2>
             <p>
               Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. 
               Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der 
@@ -113,7 +113,7 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Urheberrecht</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Urheberrecht</h2>
             <p>
               Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen 
               Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb 
@@ -130,9 +130,9 @@ const ImpressumPage = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-accent-purple mb-4">Bildnachweis</h2>
+            <h2 className="text-2xl font-semibold text-accent-gold mb-4">Bildnachweis</h2>
             <p>
-              Die auf dieser Website verwendeten Bilder unterliegen dem Urheberrecht von Dana Ink. 
+              Die auf dieser Website verwendeten Bilder unterliegen dem Urheberrecht des Betreibers. 
               Eine Verwendung ohne ausdrückliche Genehmigung ist nicht gestattet.
             </p>
           </section>
