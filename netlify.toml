@@ -5,6 +5,11 @@
 [build.environment]
   NODE_VERSION = "18"
 
+# Phase 2: Domain Routing - Edge Function
+[[edge_functions]]
+  path = "/*"
+  function = "inject-tenant-id"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
