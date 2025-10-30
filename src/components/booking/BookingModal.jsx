@@ -3,9 +3,8 @@ import { X, Check, AlertCircle } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { format } from 'date-fns'
 import { de } from 'date-fns/locale'
-import { submitBookingToSupabase } from '../../utils/api'
 
-const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
+const BookingModal = ({ isOpen, onClose, selectedDate }) => {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null) // 'success' | 'error' | null
   const [errorMessage, setErrorMessage] = useState('')
@@ -20,31 +19,23 @@ const BookingModal = ({ isOpen, onClose, selectedDate, onBookingSuccess }) => {
     setErrorMessage('')
     
     try {
-      // Submit to Supabase
-      const result = await submitBookingToSupabase({
+      // DEMO MODE: Simulate booking without database
+      console.log('Demo Mode: Booking form submitted (not saved)', {
         ...data,
-        selectedDate: selectedDate
+        selectedDate: format(selectedDate, 'yyyy-MM-dd')
       })
       
-      if (result.success) {
-        setSubmitStatus('success')
-        
-        // Refresh parent calendar
-        if (onBookingSuccess) {
-          onBookingSuccess()
-        }
-        
-        setTimeout(() => {
-          reset()
-          onClose()
-          setSubmitStatus(null)
-          setErrorMessage('')
-        }, 3000)
-      } else {
-        console.error('Booking error:', result.error)
-        setSubmitStatus('error')
-        setErrorMessage(result.error || 'Ein Fehler ist aufgetreten. Bitte versuche es erneut.')
-      }
+      // Simulate loading delay
+      await new Promise(resolve => setTimeout(resolve, 1500))
+      
+      setSubmitStatus('success')
+      
+      setTimeout(() => {
+        reset()
+        onClose()
+        setSubmitStatus(null)
+        setErrorMessage('')
+      }, 3000)
     } catch (error) {
       console.error('Booking error:', error)
       setSubmitStatus('error')

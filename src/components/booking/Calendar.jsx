@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isToday, isBefore, startOfToday } from 'date-fns'
 import { de } from 'date-fns/locale'
 
-const Calendar = ({ onDateSelect, bookedDates = [] }) => {
+const Calendar = ({ onDateSelect }) => {
   const [currentMonth, setCurrentMonth] = useState(new Date())
   const [selectedDate, setSelectedDate] = useState(null)
   
@@ -17,9 +17,6 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
   
   const handleDateClick = (date) => {
     if (isBefore(date, startOfToday())) return
-    if (bookedDates.some(bookedDate => 
-      format(new Date(bookedDate), 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
-    )) return
     
     setSelectedDate(date)
     onDateSelect(date)
@@ -31,12 +28,6 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
   
   const prevMonth = () => {
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1))
-  }
-  
-  const isDateBooked = (date) => {
-    return bookedDates.some(bookedDate => 
-      format(new Date(bookedDate), 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
-    )
   }
   
   const isDatePast = (date) => {
@@ -84,7 +75,6 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
         
         {/* Actual days */}
         {days.map(day => {
-          const isBooked = isDateBooked(day)
           const isPast = isDatePast(day)
           const isSelected = selectedDate && format(day, 'yyyy-MM-dd') === format(selectedDate, 'yyyy-MM-dd')
           const isTodayDate = isToday(day)
@@ -93,13 +83,11 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
             <button
               key={day.toString()}
               onClick={() => handleDateClick(day)}
-              disabled={isBooked || isPast}
+              disabled={isPast}
               className={`
                 aspect-square rounded-lg flex items-center justify-center text-sm font-medium
                 transition-all duration-200
-                ${isBooked ? 'bg-red-900/30 text-red-400 cursor-not-allowed' : ''}
-                ${isPast ? 'bg-gray-800 text-gray-600 cursor-not-allowed' : ''}
-                ${!isBooked && !isPast ? 'bg-bg-primary hover:bg-accent-gold hover:text-text-heading' : ''}
+                ${isPast ? 'bg-gray-800 text-gray-600 cursor-not-allowed' : 'bg-bg-primary hover:bg-accent-gold hover:text-text-heading'}
                 ${isSelected ? 'bg-accent-gold text-text-heading ring-2 ring-accent-gold' : ''}
                 ${isTodayDate ? 'ring-1 ring-accent-gold/50' : ''}
               `}
@@ -115,10 +103,6 @@ const Calendar = ({ onDateSelect, bookedDates = [] }) => {
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-bg-primary rounded"></div>
           <span className="text-gray-400">Verfügbar</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-red-900/30 rounded"></div>
-          <span className="text-gray-400">Gebucht</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-accent-gold rounded"></div>

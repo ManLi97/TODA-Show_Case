@@ -15,9 +15,9 @@ export default {
         'dana-card': '#242424',
 
         /* === Global Dark Theme Palette === */
-        'bg-primary'   : '#111827',
-        'bg-primary-2' : '#121212',
-        'bg-secondary' : '#1f2937',
+        'bg-primary'   : '#0F0F0F',
+        'bg-primary-2' : '#1A1A1A',
+        'bg-secondary' : '#242424',
 
         // text
         'text-body'    : '#d1d5db',
@@ -53,8 +53,8 @@ export default {
         'state-error-fg': '#fecaca',
       },
       backgroundImage: {
-        'spotify-gradient': 'linear-gradient(to right, #111827, rgb(20 83 45 / 0.3))',
-        'featured-gradient': 'linear-gradient(to right, #111827, #D4AF37)',
+        'spotify-gradient': 'linear-gradient(to right, #0F0F0F, rgb(20 83 45 / 0.3))',
+        'featured-gradient': 'linear-gradient(to right, #0F0F0F, #D4AF37)',
         'featured-overlay': 'linear-gradient(to top, #000000, rgb(0 0 0 / 0.8), transparent)',
         'modal-header': 'linear-gradient(to right, #D4AF37, #F5E6D3)',
       },

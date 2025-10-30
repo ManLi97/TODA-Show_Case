@@ -1,24 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Card from '../components/common/Card'
 import Calendar from '../components/booking/Calendar'
 import BookingModal from '../components/booking/BookingModal'
 import { CalendarDays, Clock, Info } from 'lucide-react'
-import { fetchBookedDates } from '../utils/api'
 
 const BookingPage = () => {
   const [selectedDate, setSelectedDate] = useState(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [bookedDates, setBookedDates] = useState([])
-  
-  // Fetch booked dates from Supabase
-  const loadBookedDates = async () => {
-    const dates = await fetchBookedDates()
-    setBookedDates(dates)
-  }
-  
-  useEffect(() => {
-    loadBookedDates()
-  }, [])
   
   const handleDateSelect = (date) => {
     setSelectedDate(date)
@@ -45,7 +33,7 @@ const BookingPage = () => {
               <CalendarDays className="text-accent-gold" size={24} />
               <h2 className="text-xl font-semibold">Verfügbare Termine</h2>
             </div>
-            <Calendar onDateSelect={handleDateSelect} bookedDates={bookedDates} />
+            <Calendar onDateSelect={handleDateSelect} />
           </Card>
         </div>
         
@@ -116,7 +104,6 @@ const BookingPage = () => {
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         selectedDate={selectedDate}
-        onBookingSuccess={loadBookedDates}
       />
     </div>
   )
